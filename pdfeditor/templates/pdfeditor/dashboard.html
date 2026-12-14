@@ -5,48 +5,72 @@
 
 {% block content %}
 <div class="dashboard-container">
-    <div class="hero-section">
-        <h1 class="hero-title">📄 {% trans "PDF Platform" %}</h1>
-        <p class="hero-subtitle">{% trans "Professional PDF Tools - All in One Place" %}</p>
-        {% if uploaded_pdfs %}
-        <nav class="workspace-shortcuts" aria-label="{% trans 'Workspace shortcuts' %}">
-            <a href="#your-documents">{% trans "Your PDFs" %}</a>
-            <a href="#pdf-tools">{% trans "PDF Operations" %}</a>
-        </nav>
-        {% endif %}
-    </div>
+    <section class="workbench-hero" aria-labelledby="workbench-heading">
+        <div class="hero-section">
+            <p class="hero-eyebrow">
+                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                {% if LANGUAGE_CODE|slice:':2' == 'ro' %}Studio PDF · Privat · Open Source{% else %}PDF Workbench · Private · Open Source{% endif %}
+            </p>
+            <h1 class="hero-title" id="workbench-heading">{% trans "PDF Platform" %}</h1>
+            <p class="hero-subtitle">{% trans "Professional PDF Tools - All in One Place" %}</p>
 
-    <div class="upload-zone" id="drop-zone">
-        <div class="upload-icon">📁</div>
-        <h2>{% trans "Upload Your PDFs" %}</h2>
-        <p>{% trans "Drag & drop one or more PDFs here, or click to browse (hold Ctrl/Shift in the picker to select multiple)" %}</p>
-        <form method="post" action="{% url 'upload' %}" enctype="multipart/form-data" id="upload-form" data-pdf-upload data-auto-upload>
-            {% csrf_token %}
-            <input type="file" name="pdf_file" id="file-input" accept=".pdf,application/pdf" multiple class="sr-only" aria-describedby="upload-limits upload-error">
-            <label for="file-input" class="btn btn-primary btn-large" style="cursor: pointer;">
-                {% trans "Choose Files" %}
-            </label>
-            {% include 'pdfeditor/includes/upload_feedback.html' %}
-        </form>
-    </div>
+            {% if uploaded_pdfs %}
+            <nav class="workspace-shortcuts" aria-label="{% trans 'Workspace shortcuts' %}">
+                <a href="#your-documents">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-file"/></svg>
+                    <span>{% trans "Your PDFs" %}</span>
+                    <span class="shortcut-count">{{ uploaded_pdfs|length }}</span>
+                </a>
+                <a href="#pdf-tools">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-layers"/></svg>
+                    <span>{% trans "PDF Operations" %}</span>
+                </a>
+            </nav>
+            {% endif %}
 
-    {% if storage_quota %}
-    <div class="storage-meter" title="{% blocktrans with used=storage_used|filesizeformat quota=storage_quota|filesizeformat %}{{ used }} of {{ quota }} used{% endblocktrans %}">
-        <div class="storage-meter-header">
-            <span>💾 {% trans "Storage used" %}</span>
-            <span>{{ storage_used|filesizeformat }} / {{ storage_quota|filesizeformat }} ({{ storage_percent }}%)</span>
+            {% if storage_quota %}
+            <div class="storage-meter" title="{% blocktrans with used=storage_used|filesizeformat quota=storage_quota|filesizeformat %}{{ used }} of {{ quota }} used{% endblocktrans %}">
+                <div class="storage-meter-header">
+                    <span class="storage-meter-label">
+                        <svg class="icon icon--xs" aria-hidden="true"><use href="#ic-database"/></svg>
+                        {% trans "Storage used" %}
+                    </span>
+                    <span>{{ storage_used|filesizeformat }} / {{ storage_quota|filesizeformat }} ({{ storage_percent }}%)</span>
+                </div>
+                <div class="storage-meter-track">
+                    <div class="storage-meter-fill {% if storage_percent >= 90 %}storage-meter-fill--danger{% elif storage_percent >= 70 %}storage-meter-fill--warn{% endif %}" style="width: {{ storage_percent }}%;"></div>
+                </div>
+            </div>
+            {% endif %}
         </div>
-        <div class="storage-meter-track">
-            <div class="storage-meter-fill {% if storage_percent >= 90 %}storage-meter-fill--danger{% elif storage_percent >= 70 %}storage-meter-fill--warn{% endif %}" style="width: {{ storage_percent }}%;"></div>
+
+        <div class="upload-zone" id="drop-zone">
+            <div class="upload-icon" aria-hidden="true">
+                <svg class="icon icon--lg"><use href="#ic-upload"/></svg>
+            </div>
+            <h2>{% trans "Upload Your PDFs" %}</h2>
+            <p>{% trans "Drag & drop one or more PDFs here, or click to browse (hold Ctrl/Shift in the picker to select multiple)" %}</p>
+            <form method="post" action="{% url 'upload' %}" enctype="multipart/form-data" id="upload-form" data-pdf-upload data-auto-upload>
+                {% csrf_token %}
+                <input type="file" name="pdf_file" id="file-input" accept=".pdf,application/pdf" multiple class="sr-only" aria-describedby="upload-limits upload-error">
+                <label for="file-input" class="btn btn-primary btn-large" style="cursor: pointer;">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-upload"/></svg>
+                    <span>{% trans "Choose Files" %}</span>
+                </label>
+                {% include 'pdfeditor/includes/upload_feedback.html' %}
+            </form>
         </div>
-    </div>
-    {% endif %}
+    </section>
 
     {% if uploaded_pdfs %}
-    <h2 class="section-title section-title-spaced" id="your-documents">
-        {% trans "Your PDFs" %}
-        <span class="section-title-count">{{ uploaded_pdfs|length }}</span>
-    </h2>
+    <div class="section-header-row">
+        <h2 class="section-title" id="your-documents">
+            {% trans "Your PDFs" %}
+            <span class="section-title-count">{{ uploaded_pdfs|length }}</span>
+        </h2>
+        <p id="documents-count" class="document-count" role="status" aria-live="polite"
+           data-count-template="{% trans '%(visible)s of %(total)s documents' %}"></p>
+    </div>
 
     <div class="user-pdfs-wrapper">
         <div class="document-toolbar">
@@ -72,64 +96,81 @@
                 </select>
             </div>
         </div>
-        <p id="documents-count" class="document-count" role="status" aria-live="polite"
-           data-count-template="{% trans '%(visible)s of %(total)s documents' %}"></p>
-        <p id="documents-no-results" class="dashboard-no-results" hidden>{% trans "No documents match these filters." %}</p>
-        <div class="user-pdfs-grid" id="documents-grid">
+        <p id="documents-no-results" class="dashboard-no-results mt-1" hidden>{% trans "No documents match these filters." %}</p>
+        <div class="user-pdfs-grid mt-1" id="documents-grid">
             {% for pdf in uploaded_pdfs %}
             <div class="pdf-item-card" data-document-name="{{ pdf.name }}" data-document-size="{{ pdf.size }}"
                  data-document-date="{{ pdf.uploaded_at|date:'U' }}" data-document-status="{% if pdf.is_processable %}ready{% else %}encrypted{% endif %}">
                 {% if pdf.is_processable %}
                 <button type="button" data-pdf-modal="{% url 'pdf_preview' pdf.id %}" class="pdf-item-thumb" aria-label="{% blocktrans with name=pdf.name %}Preview {{ name }}{% endblocktrans %}">
+                    <svg class="icon icon--xl" aria-hidden="true"><use href="#ic-file"/></svg>
                     <img src="{% url 'pdf_thumbnail' pdf.id %}" alt="" loading="lazy" data-remove-on-error>
-                    <span class="pdf-item-thumb-overlay" aria-hidden="true">👁️ {% trans "Preview" %}</span>
+                    <span class="pdf-item-thumb-overlay" aria-hidden="true">
+                        <span class="pdf-item-thumb-pill">
+                            <svg class="icon icon--xs"><use href="#ic-eye"/></svg>
+                            {% trans "Preview" %}
+                        </span>
+                    </span>
                 </button>
                 {% else %}
                 <div class="pdf-item-thumb pdf-item-thumb--encrypted" aria-label="{% trans 'Encrypted PDF' %}">
-                    <span aria-hidden="true">🔐</span>
+                    <svg class="icon icon--xl" aria-hidden="true"><use href="#ic-lock"/></svg>
                     <span>{% trans "Encrypted" %}</span>
                 </div>
                 {% endif %}
                 <div class="pdf-item-body">
                     <h3 class="pdf-item-name" title="{{ pdf.name }}">{{ pdf.name }}</h3>
                     <p class="pdf-item-meta-row">
-                        <span><span aria-hidden="true">📦</span> {{ pdf.size|filesizeformat }}</span>
-                        <span><span aria-hidden="true">📅</span> <time datetime="{{ pdf.uploaded_at|date:'c' }}">{{ pdf.uploaded_at|date:"Y-m-d" }}</time></span>
+                        <span>{{ pdf.size|filesizeformat }}</span>
+                        <span aria-hidden="true">·</span>
+                        <span><time datetime="{{ pdf.uploaded_at|date:'c' }}">{{ pdf.uploaded_at|date:"Y-m-d" }}</time></span>
                     </p>
                     {% if pdf.is_processable %}
                     <div class="pdf-item-quick-launch">
                         <label for="quick-tool-{{ pdf.id }}" class="sr-only">{% trans "Open in tool" %}</label>
                         <select id="quick-tool-{{ pdf.id }}" class="form-control pdf-item-tool-select" data-pdf-tool-jump="{{ pdf.id }}">
-                            <option value="">⚡ {% trans "Open in tool..." %}</option>
-                            <option value="{% url 'edit' %}">✏️ {% trans "Find & Replace" %}</option>
-                            <option value="{% url 'rephrase' %}">🤖 {% trans "AI Rephrase" %}</option>
-                            <option value="{% url 'summarize' %}">✨ {% trans "AI Summarize" %}</option>
-                            <option value="{% url 'compress' %}">📦 {% trans "Compress" %}</option>
-                            <option value="{% url 'split' %}">✂️ {% trans "Split PDF" %}</option>
-                            <option value="{% url 'merge' %}">🔗 {% trans "Merge PDFs" %}</option>
-                            <option value="{% url 'sign' %}">✍️ {% trans "Digital Sign" %}</option>
-                            <option value="{% url 'protect' %}">🔒 {% trans "Password Protect" %}</option>
-                            <option value="{% url 'watermark' %}">💧 {% trans "Watermark" %}</option>
-                            <option value="{% url 'rotate' %}">🔄 {% trans "Rotate Pages" %}</option>
-                            <option value="{% url 'reorder' %}">📑 {% trans "Reorder Pages" %}</option>
-                            <option value="{% url 'page_numbers' %}">🔢 {% trans "Page Numbers" %}</option>
-                            <option value="{% url 'redact' %}">⬛ {% trans "Redact Text" %}</option>
-                            <option value="{% url 'searchable' %}">🔍 {% trans "Make Searchable (OCR)" %}</option>
-                            <option value="{% url 'convert' %}">📝 {% trans "Convert to Word" %}</option>
+                            <option value="">{% trans "Open in tool..." %}</option>
+                            <option value="{% url 'edit' %}">{% trans "Find & Replace" %}</option>
+                            <option value="{% url 'rephrase' %}">{% trans "AI Rephrase" %}</option>
+                            <option value="{% url 'summarize' %}">{% trans "AI Summarize" %}</option>
+                            <option value="{% url 'compress' %}">{% trans "Compress" %}</option>
+                            <option value="{% url 'split' %}">{% trans "Split PDF" %}</option>
+                            <option value="{% url 'merge' %}">{% trans "Merge PDFs" %}</option>
+                            <option value="{% url 'sign' %}">{% trans "Digital Sign" %}</option>
+                            <option value="{% url 'protect' %}">{% trans "Password Protect" %}</option>
+                            <option value="{% url 'watermark' %}">{% trans "Watermark" %}</option>
+                            <option value="{% url 'rotate' %}">{% trans "Rotate Pages" %}</option>
+                            <option value="{% url 'reorder' %}">{% trans "Reorder Pages" %}</option>
+                            <option value="{% url 'page_numbers' %}">{% trans "Page Numbers" %}</option>
+                            <option value="{% url 'redact' %}">{% trans "Redact Text" %}</option>
+                            <option value="{% url 'searchable' %}">{% trans "Make Searchable (OCR)" %}</option>
+                            <option value="{% url 'convert' %}">{% trans "Convert to Word" %}</option>
                         </select>
                     </div>
                     {% endif %}
                 </div>
                 <div class="pdf-item-actions">
                     {% if pdf.is_processable %}
-                    <button data-pdf-modal="{% url 'pdf_preview' pdf.id %}" class="btn btn-preview pdf-item-btn">👁️ {% trans "Preview" %}</button>
-                    <a href="{% url 'chat' pdf.id %}" class="btn btn-secondary pdf-item-btn" title="{% trans 'Chat with PDF' %}">💬 {% trans "Chat" %}</a>
+                    <button type="button" data-pdf-modal="{% url 'pdf_preview' pdf.id %}" class="btn btn-preview pdf-item-btn">
+                        <svg class="icon icon--xs" aria-hidden="true"><use href="#ic-eye"/></svg>
+                        <span>{% trans "Preview" %}</span>
+                    </button>
+                    <a href="{% url 'chat' pdf.id %}" class="btn btn-secondary pdf-item-btn" title="{% trans 'Chat with PDF' %}">
+                        <svg class="icon icon--xs" aria-hidden="true"><use href="#ic-chat"/></svg>
+                        <span>{% trans "Chat" %}</span>
+                    </a>
                     {% else %}
-                    <a href="{% url 'unprotect' %}?pdf={{ pdf.id }}" class="btn btn-primary pdf-item-btn">🔓 {% trans "Remove Password" %}</a>
+                    <a href="{% url 'unprotect' %}?pdf={{ pdf.id }}" class="btn btn-primary pdf-item-btn">
+                        <svg class="icon icon--xs" aria-hidden="true"><use href="#ic-unlock"/></svg>
+                        <span>{% trans "Remove Password" %}</span>
+                    </a>
                     {% endif %}
                     <form method="post" action="{% url 'delete_pdf' pdf.id %}" class="pdf-item-action-form" data-confirm="{% trans "Delete this PDF?" %}">
                         {% csrf_token %}
-                        <button type="submit" class="btn btn-delete pdf-item-btn">🗑️ {% trans "Delete" %}</button>
+                        <button type="submit" class="btn btn-delete pdf-item-btn" aria-label="{% trans 'Delete' %} {{ pdf.name }}">
+                            <svg class="icon icon--xs" aria-hidden="true"><use href="#ic-trash"/></svg>
+                            <span>{% trans "Delete" %}</span>
+                        </button>
                     </form>
                 </div>
             </div>
@@ -138,11 +179,15 @@
     </div>
     {% endif %}
 
-    <h2 class="section-title" id="pdf-tools">{% trans "PDF Operations" %}</h2>
+    <div class="section-header-row">
+        <h2 class="section-title" id="pdf-tools">{% trans "PDF Operations" %}</h2>
+    </div>
 
     <div class="dashboard-filter-bar">
         <div class="dashboard-search-wrap">
-            <span class="dashboard-search-icon" aria-hidden="true">🔍</span>
+            <span class="dashboard-search-icon" aria-hidden="true">
+                <svg class="icon icon--sm"><use href="#ic-search"/></svg>
+            </span>
             <input
                 type="search"
                 id="tools-search-input"
@@ -151,14 +196,18 @@
                 aria-label="{% trans 'Search PDF tools' %}"
                 autocomplete="off"
             >
+            <kbd class="dashboard-search-kbd" aria-hidden="true">/</kbd>
         </div>
         <div class="dashboard-category-pills" role="group" aria-label="{% trans 'Filter tools by category' %}">
             <button type="button" class="category-pill active" data-cat-filter="all" aria-pressed="true" aria-controls="operations-grid">{% trans "All Tools" %}</button>
-            <button type="button" class="category-pill" data-cat-filter="favorites" aria-pressed="false" aria-controls="operations-grid">☆ {% trans "Favorite tools" %}</button>
-            <button type="button" class="category-pill" data-cat-filter="organize" aria-pressed="false" aria-controls="operations-grid">📐 {% trans "Organize & Pages" %}</button>
-            <button type="button" class="category-pill" data-cat-filter="edit" aria-pressed="false" aria-controls="operations-grid">✏️ {% trans "Edit & Convert" %}</button>
-            <button type="button" class="category-pill" data-cat-filter="security" aria-pressed="false" aria-controls="operations-grid">🔒 {% trans "Security & Sign" %}</button>
-            <button type="button" class="category-pill" data-cat-filter="ai" aria-pressed="false" aria-controls="operations-grid">🤖 {% trans "AI & OCR" %}</button>
+            <button type="button" class="category-pill" data-cat-filter="favorites" aria-pressed="false" aria-controls="operations-grid">
+                <svg class="icon icon--xs" aria-hidden="true"><use href="#ic-star"/></svg>
+                <span>{% trans "Favorite tools" %}</span>
+            </button>
+            <button type="button" class="category-pill" data-cat-filter="organize" aria-pressed="false" aria-controls="operations-grid">{% trans "Organize & Pages" %}</button>
+            <button type="button" class="category-pill" data-cat-filter="edit" aria-pressed="false" aria-controls="operations-grid">{% trans "Edit & Convert" %}</button>
+            <button type="button" class="category-pill" data-cat-filter="security" aria-pressed="false" aria-controls="operations-grid">{% trans "Security & Sign" %}</button>
+            <button type="button" class="category-pill" data-cat-filter="ai" aria-pressed="false" aria-controls="operations-grid">{% trans "AI & OCR" %}</button>
         </div>
     </div>
 
@@ -166,242 +215,384 @@
          data-favorite-label="{% trans 'Favorite tool' %}">
 
         <div class="operation-card" data-feature="edit" data-category="edit ai">
-            <div class="card-icon">✏️</div>
+            <div class="card-icon card-icon--edit" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-edit"/></svg>
+            </div>
             <h3>{% trans "Edit & Rephrase" %}</h3>
             <p>{% trans "Find/replace text or use AI to rephrase content" %}</p>
             <div class="card-button-row">
-                <a href="{% url 'edit' %}" class="btn btn-secondary">{% trans "Find & Replace" %}</a>
-                <a href="{% url 'rephrase' %}" class="btn btn-ai">🤖 {% trans "AI Rephrase" %}</a>
+                <a href="{% url 'edit' %}" class="operation-card-link">{% trans "Find & Replace" %}</a>
+                <a href="{% url 'rephrase' %}" class="operation-card-link operation-card-link--ai">{% trans "AI Rephrase" %}</a>
             </div>
         </div>
 
         <div class="operation-card" data-feature="split" data-category="organize">
-            <div class="card-icon">✂️</div>
+            <div class="card-icon card-icon--organize" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-split"/></svg>
+            </div>
             <h3>{% trans "Split PDF" %}</h3>
             <p>{% trans "Split your PDF into multiple files by pages" %}</p>
-            <a href="{% url 'split' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'split' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="merge" data-category="organize">
-            <div class="card-icon">🔗</div>
+            <div class="card-icon card-icon--organize" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-merge"/></svg>
+            </div>
             <h3>{% trans "Merge PDFs" %}</h3>
             <p>{% trans "Combine multiple PDFs into a single document" %}</p>
-            <a href="{% url 'merge' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'merge' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="compress" data-category="edit">
-            <div class="card-icon">📦</div>
+            <div class="card-icon card-icon--edit" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-compress"/></svg>
+            </div>
             <h3>{% trans "Compress" %}</h3>
             <p>{% trans "Reduce PDF file size with adjustable quality" %}</p>
-            <a href="{% url 'compress' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'compress' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="convert" data-category="edit">
-            <div class="card-icon">📝</div>
+            <div class="card-icon card-icon--edit" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-file-text"/></svg>
+            </div>
             <h3>{% trans "Convert to Word" %}</h3>
             <p>{% trans "Export your PDF as an editable .docx file" %}</p>
-            <a href="{% url 'convert' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'convert' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="to_images" data-category="edit">
-            <div class="card-icon">🖼️</div>
+            <div class="card-icon card-icon--edit" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-image"/></svg>
+            </div>
             <h3>{% trans "PDF to Images" %}</h3>
             <p>{% trans "Export each page as PNG or JPG, packaged in a ZIP" %}</p>
-            <a href="{% url 'to_images' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'to_images' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="images_to_pdf" data-category="edit">
-            <div class="card-icon">🧩</div>
+            <div class="card-icon card-icon--edit" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-images"/></svg>
+            </div>
             <h3>{% trans "Images to PDF" %}</h3>
             <p>{% trans "Combine PNG, JPG, or TIFF images into a single PDF" %}</p>
-            <a href="{{ seo.images_to_pdf_url }}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{{ seo.images_to_pdf_url }}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="metadata" data-category="edit">
-            <div class="card-icon">🏷️</div>
+            <div class="card-icon card-icon--edit" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-tag"/></svg>
+            </div>
             <h3>{% trans "Edit Metadata" %}</h3>
             <p>{% trans "Update title, author, subject, keywords, and other PDF properties" %}</p>
-            <a href="{% url 'metadata' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'metadata' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="protect" data-category="security">
-            <div class="card-icon">🔒</div>
+            <div class="card-icon card-icon--security" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-lock"/></svg>
+            </div>
             <h3>{% trans "Password Protect" %}</h3>
             <p>{% trans "Encrypt your PDF with a password (AES-256)" %}</p>
-            <a href="{% url 'protect' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'protect' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="unprotect" data-category="security">
-            <div class="card-icon">🔓</div>
+            <div class="card-icon card-icon--security" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-unlock"/></svg>
+            </div>
             <h3>{% trans "Remove Password" %}</h3>
             <p>{% trans "Strip the password from a PDF you can already open" %}</p>
-            <a href="{% url 'unprotect' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'unprotect' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="sign" data-category="security">
-            <div class="card-icon">✍️</div>
+            <div class="card-icon card-icon--security" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-pen"/></svg>
+            </div>
             <h3>{% trans "Digital Signature" %}</h3>
             <p>{% trans "Sign your PDF cryptographically (PKCS#7) with your own certificate" %}</p>
-            <a href="{% url 'sign' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'sign' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="watermark" data-category="edit security">
-            <div class="card-icon">💧</div>
+            <div class="card-icon card-icon--edit" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-droplet"/></svg>
+            </div>
             <h3>{% trans "Add Watermark" %}</h3>
             <p>{% trans "Add text or image watermark to your PDF" %}</p>
-            <a href="{% url 'watermark' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'watermark' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="qr_code" data-category="edit security">
-            <div class="card-icon">📱</div>
+            <div class="card-icon card-icon--security" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-qr"/></svg>
+            </div>
             <h3>{% trans "QR Code Stamp" %}</h3>
             <p>{% trans "Stamp a scannable verification QR code onto one or all pages" %}</p>
-            <a href="{% url 'qr_code' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'qr_code' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="rotate" data-category="organize">
-            <div class="card-icon">🔄</div>
+            <div class="card-icon card-icon--organize" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-rotate"/></svg>
+            </div>
             <h3>{% trans "Rotate Pages" %}</h3>
             <p>{% trans "Rotate PDF pages by 90, 180, or 270 degrees" %}</p>
-            <a href="{% url 'rotate' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'rotate' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="reorder" data-category="organize">
-            <div class="card-icon">📑</div>
+            <div class="card-icon card-icon--organize" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-reorder"/></svg>
+            </div>
             <h3>{% trans "Reorder & Delete Pages" %}</h3>
             <p>{% trans "Drag pages to reorder, or remove the ones you don't need" %}</p>
-            <a href="{% url 'reorder' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'reorder' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="crop" data-category="organize">
-            <div class="card-icon">✂️</div>
+            <div class="card-icon card-icon--organize" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-crop"/></svg>
+            </div>
             <h3>{% trans "Crop Pages" %}</h3>
             <p>{% trans "Trim margins from PDF pages by percent or specific page range" %}</p>
-            <a href="{% url 'crop' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'crop' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="flatten" data-category="edit security">
-            <div class="card-icon">📋</div>
+            <div class="card-icon card-icon--security" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-flatten"/></svg>
+            </div>
             <h3>{% trans "Flatten" %}</h3>
             <p>{% trans "Bake annotations and form fields into permanent, non-editable content" %}</p>
-            <a href="{% url 'flatten' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'flatten' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="redact" data-category="security">
-            <div class="card-icon">⬛</div>
+            <div class="card-icon card-icon--security" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-redact"/></svg>
+            </div>
             <h3>{% trans "Redact Text" %}</h3>
             <p>{% trans "Permanently remove sensitive text — content is stripped, not just covered" %}</p>
-            <a href="{% url 'redact' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'redact' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="searchable" data-category="ai edit">
-            <div class="card-icon">🔍</div>
+            <div class="card-icon card-icon--ai" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-scan"/></svg>
+            </div>
             <h3>{% trans "Make Searchable" %}</h3>
             <p>{% trans "Run OCR on scanned pages and embed an invisible text layer so the PDF becomes searchable" %}</p>
-            <a href="{% url 'searchable' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'searchable' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="pdfa" data-category="edit">
-            <div class="card-icon">📦</div>
+            <div class="card-icon card-icon--edit" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-archive"/></svg>
+            </div>
             <h3>{% trans "Convert to PDF/A" %}</h3>
             <p>{% trans "Convert to PDF/A-1b or PDF/A-2b for long-term, ISO-compliant archival" %}</p>
-            <a href="{% url 'pdfa' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'pdfa' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="compare" data-category="edit">
-            <div class="card-icon">🔄</div>
+            <div class="card-icon card-icon--edit" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-diff"/></svg>
+            </div>
             <h3>{% trans "Compare PDFs" %}</h3>
             <p>{% trans "Diff two PDFs page-by-page — get a report showing added, removed and changed lines" %}</p>
-            <a href="{% url 'compare' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'compare' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="outline" data-category="organize">
-            <div class="card-icon">📑</div>
+            <div class="card-icon card-icon--organize" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-bookmark"/></svg>
+            </div>
             <h3>{% trans "Edit Bookmarks" %}</h3>
             <p>{% trans "Add, rename or remove the PDF's table of contents — point each bookmark to a specific page" %}</p>
-            <a href="{% url 'outline' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'outline' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="share" data-category="security">
-            <div class="card-icon">🔗</div>
+            <div class="card-icon card-icon--security" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-link"/></svg>
+            </div>
             <h3>{% trans "Share Links" %}</h3>
             <p>{% trans "Create token-based public links for your processed PDFs with TTL and download caps" %}</p>
-            <a href="{% url 'share_links' %}" class="btn btn-secondary">{% trans "Manage" %}</a>
+            <a href="{% url 'share_links' %}" class="operation-card-link">
+                <span>{% trans "Manage" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         {% if uploaded_pdfs %}
         <div class="operation-card" data-feature="chat" data-category="ai">
-            <div class="card-icon">💬</div>
+            <div class="card-icon card-icon--ai" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-chat"/></svg>
+            </div>
             <h3>{% trans "Chat with PDF" %}</h3>
             <p>{% trans "Ask questions about your PDF and get answers with citations — powered by local embeddings + Groq" %}</p>
-            <a href="{% url 'chat' uploaded_pdfs.0.id %}" class="btn btn-secondary">{% trans "Open Chat" %}</a>
+            <a href="{% url 'chat' uploaded_pdfs.0.id %}" class="operation-card-link operation-card-link--ai">
+                <span>{% trans "Open Chat" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
         {% endif %}
 
         <div class="operation-card" data-feature="summarize" data-category="ai">
-            <div class="card-icon">🧠</div>
+            <div class="card-icon card-icon--ai" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-summarize"/></svg>
+            </div>
             <h3>{% trans "AI Summarize" %}</h3>
             <p>{% trans "Generate an instant executive summary of your PDF in English, Romanian, or 4 other languages" %}</p>
-            <a href="{% url 'summarize' %}" class="btn btn-ai">✨ {% trans "Summarize" %}</a>
+            <a href="{% url 'summarize' %}" class="operation-card-link operation-card-link--ai">
+                <span>{% trans "Summarize" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="page-numbers" data-category="organize">
-            <div class="card-icon">🔢</div>
+            <div class="card-icon card-icon--organize" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-hash"/></svg>
+            </div>
             <h3>{% trans "Add Page Numbers" %}</h3>
             <p>{% trans "Add customizable page numbers to your PDF" %}</p>
-            <a href="{% url 'page_numbers' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'page_numbers' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="form_fill" data-category="edit">
-            <div class="card-icon">📝</div>
+            <div class="card-icon card-icon--edit" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-form"/></svg>
+            </div>
             <h3>{% trans "Fill Form" %}</h3>
             <p>{% trans "Detect and fill AcroForm fields (text inputs, checkboxes, dropdowns)" %}</p>
-            <a href="{% url 'form_fill' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'form_fill' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="history" data-category="organize">
-            <div class="card-icon">📜</div>
+            <div class="card-icon card-icon--organize" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-clock"/></svg>
+            </div>
             <h3>{% trans "History" %}</h3>
             <p>{% trans "See and re-download every output produced in this session" %}</p>
-            <a href="{% url 'history' %}" class="btn btn-secondary">{% trans "View History" %}</a>
+            <a href="{% url 'history' %}" class="operation-card-link">
+                <span>{% trans "View History" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
 
         <div class="operation-card" data-feature="more" data-category="ai">
-            <div class="card-icon">🛠️</div>
+            <div class="card-icon card-icon--ai" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-wrench"/></svg>
+            </div>
             <h3>{% trans "More Tools" %}</h3>
             <p>{% trans "Advanced PDF tools: Extract Text, OCR, and more" %}</p>
-            <a href="{% url 'more_tools' %}" class="btn btn-secondary">{% trans "Get Started" %}</a>
+            <a href="{% url 'more_tools' %}" class="operation-card-link">
+                <span>{% trans "Get Started" %}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </a>
         </div>
     </div>
     <p id="tools-no-results" class="dashboard-no-results" role="status" hidden>
         {% trans "No PDF tools match your search. Try another keyword or switch to 'All Tools'." %}
     </p>
 
-    <div class="features-section">
-        <h2 class="section-title">{% trans "Why Choose Our Platform?" %}</h2>
+    <section class="features-section" aria-labelledby="principles-heading">
+        <h2 class="section-title" id="principles-heading">{% trans "Why Choose Our Platform?" %}</h2>
         <div class="features-grid">
             <div class="feature-item">
-                <div class="feature-icon">🔒</div>
+                <span class="feature-index" aria-hidden="true">01</span>
                 <h3>{% trans "Secure" %}</h3>
                 <p>{% trans "Temporary document storage with automatic cleanup" %}</p>
             </div>
             <div class="feature-item">
-                <div class="feature-icon">⚡</div>
+                <span class="feature-index" aria-hidden="true">02</span>
                 <h3>{% trans "Fast" %}</h3>
                 <p>{% trans "Process PDFs in seconds with our optimized engine" %}</p>
             </div>
             <div class="feature-item">
-                <div class="feature-icon">🎯</div>
+                <span class="feature-index" aria-hidden="true">03</span>
                 <h3>{% trans "Accurate" %}</h3>
                 <p>{% trans "Preserve formatting and layout with precision" %}</p>
             </div>
             <div class="feature-item">
-                <div class="feature-icon">🌐</div>
+                <span class="feature-index" aria-hidden="true">04</span>
                 <h3>{% trans "No Installation" %}</h3>
                 <p>{% trans "Work directly in your browser, no downloads needed" %}</p>
             </div>
         </div>
-    </div>
+    </section>
 </div>
 
 <script defer src="{% static 'js/upload.js' %}"></script>
