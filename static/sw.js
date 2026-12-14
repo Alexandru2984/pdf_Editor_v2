@@ -11,7 +11,7 @@
  */
 
 // Bump on every deploy so clients with a stale SW pick up new assets.
-const CACHE_NAME = "pdfeditor-shell-v4";
+const CACHE_NAME = "pdfeditor-shell-v5";
 const APP_SHELL = [
     "/static/offline.html",
     "/static/css/style.css",

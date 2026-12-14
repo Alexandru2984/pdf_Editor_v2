@@ -1,6 +1,8 @@
 {% extends 'pdfeditor/base.html' %}
+{% load static %}
 
 {% block title %}{{ seo.title }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/marketing.css' %}">{% endblock %}
 
 {% block content %}
 <div class="marketing-shell">
