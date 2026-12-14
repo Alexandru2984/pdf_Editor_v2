@@ -167,9 +167,9 @@
                     {% endif %}
                     <form method="post" action="{% url 'delete_pdf' pdf.id %}" class="pdf-item-action-form" data-confirm="{% trans "Delete this PDF?" %}">
                         {% csrf_token %}
-                        <button type="submit" class="btn btn-delete pdf-item-btn" aria-label="{% trans 'Delete' %} {{ pdf.name }}">
-                            <svg class="icon icon--xs" aria-hidden="true"><use href="#ic-trash"/></svg>
-                            <span>{% trans "Delete" %}</span>
+                        <button type="submit" class="btn btn-delete pdf-item-btn pdf-item-btn--icon" title="{% trans 'Delete' %}" aria-label="{% trans 'Delete' %} {{ pdf.name }}">
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-trash"/></svg>
+                            <span class="sr-only">{% trans "Delete" %}</span>
                         </button>
                     </form>
                 </div>

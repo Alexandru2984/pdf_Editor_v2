@@ -55,14 +55,14 @@
                     <input type="radio" name="quality" value="{{ value }}" {% if value == form.quality.value %}checked{% endif %}>
                     <div class="option-card-body">
                         <div class="option-card-title">
-                            {% if value == 'low' %}{{ label|slice:":21" }}
-                            {% elif value == 'medium' %}{{ label|slice:":9" }}
-                            {% else %}{{ label|slice:":20" }}{% endif %}
+                            {% if value == 'low' %}{{ label|slice:":19" }}
+                            {% elif value == 'medium' %}{{ label|slice:":8" }}
+                            {% else %}{{ label|slice:":19" }}{% endif %}
                         </div>
                         <div class="option-card-desc">
-                            {% if value == 'low' %}{{ label|slice:"24:" }}
-                            {% elif value == 'medium' %}{{ label|slice:"12:" }}
-                            {% else %}{{ label|slice:"23:" }}{% endif %}
+                            {% if value == 'low' %}{{ label|slice:"22:" }}
+                            {% elif value == 'medium' %}{{ label|slice:"11:" }}
+                            {% else %}{{ label|slice:"22:" }}{% endif %}
                         </div>
                     </div>
                 </label>

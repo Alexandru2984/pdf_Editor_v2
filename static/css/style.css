@@ -1080,7 +1080,7 @@ code, pre, kbd {
 
 .user-pdfs-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
     gap: 1rem;
 }
 
@@ -1218,22 +1218,22 @@ code, pre, kbd {
 
 .pdf-item-actions {
     display: flex;
+    align-items: center;
     gap: 0.4rem;
-    padding: 0 0.9rem 0.9rem;
+    padding: 0 0.85rem 0.85rem;
     margin-top: auto;
 }
 
 .pdf-item-action-form {
     display: flex;
-    flex: 1;
+    flex: 0 0 auto;
     margin: 0;
 }
 
-.pdf-item-action-form .pdf-item-btn { width: 100%; }
-
 .pdf-item-btn {
-    flex: 1;
-    padding: 0.45rem 0.55rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.45rem 0.6rem;
     font-size: 0.8rem;
     min-height: 40px;
     display: inline-flex;
@@ -1243,6 +1243,17 @@ code, pre, kbd {
     text-decoration: none;
     border-radius: var(--radius-sm);
     font-weight: 600;
+}
+
+.pdf-item-btn > span:not(.sr-only) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pdf-item-btn--icon {
+    flex: 0 0 40px;
+    width: 40px;
+    padding: 0;
 }
 
 /* ==========================================================================
@@ -1279,10 +1290,11 @@ code, pre, kbd {
     pointer-events: none;
 }
 
+.form-control.dashboard-search-input,
 .dashboard-search-input {
     width: 100%;
     min-height: 44px;
-    padding: 0.6rem 2.5rem 0.6rem 2.4rem;
+    padding: 0.6rem 2.6rem 0.6rem 2.5rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--input-border);
     background: var(--bg-canvas);
@@ -2598,8 +2610,9 @@ textarea {
 
     .user-pdfs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
     .pdf-item-thumb { aspect-ratio: 4 / 5; }
-    .pdf-item-actions { flex-direction: column; gap: 0.35rem; }
+    .pdf-item-actions { flex-direction: row; flex-wrap: nowrap; gap: 0.35rem; }
     .pdf-item-btn { min-height: 44px; font-size: 0.8rem; }
+    .pdf-item-btn--icon { flex: 0 0 44px; width: 44px; }
 
     .tool-container, .preview-container { margin: 1.25rem auto; padding: 0 0.85rem; }
     .tool-card, .preview-header, .pdf-viewer-wrapper, .card { padding: 1.25rem; border-radius: var(--radius-lg); }
@@ -2651,7 +2664,6 @@ textarea {
     .upload-zone { padding: 1.4rem 1rem; }
     .user-pdfs-grid { grid-template-columns: 1fr; }
     .pdf-item-actions { flex-direction: row; }
-    .pdf-item-actions > * { flex: 1; }
     .pdf-merge-item { flex-wrap: wrap; }
     .pdf-merge-item .pdf-info { flex-basis: calc(100% - 3.5rem); }
     .pdf-merge-item .btn { flex-basis: 100%; }
