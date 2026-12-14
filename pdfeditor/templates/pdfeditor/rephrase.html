@@ -8,65 +8,77 @@
 <style>
 
 .rephrase-container {
-    max-width: 1400px;
-    margin: 2rem auto;
-    padding: 0 1rem;
+    max-width: 1320px;
+    margin: 2rem auto 3rem;
+    padding: 0 1.25rem;
     display: grid;
     grid-template-columns: 1fr 400px;
-    gap: 2rem;
+    gap: 1.5rem;
 }
 
 .pdf-viewer-section {
-    background: white;
-    border-radius: 0.75rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
     overflow: hidden;
 }
 
 .pdf-viewer-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 1rem 1.5rem;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.9rem 1.25rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 0.75rem;
 }
 
 .pdf-viewer-header h3 {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 1rem;
+    font-weight: 650;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .pdf-controls {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.4rem;
     align-items: center;
 }
 
 .pdf-controls button {
-    background: rgba(255,255,255,0.2);
-    border: none;
-    color: white;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.25rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.4rem 0.7rem;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    font-size: 0.9rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
 }
 
 .pdf-controls button:hover {
-    background: rgba(255,255,255,0.3);
+    background: var(--bg-tertiary);
+    border-color: var(--border-strong);
 }
 
 .pdf-controls span {
-    font-size: 0.9rem;
-    min-width: 80px;
+    font-size: 0.85rem;
+    min-width: 72px;
     text-align: center;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
 }
 
 #pdf-viewer-container {
     height: 600px;
     overflow: auto;
-    background: #525659;
+    background: var(--bg-tertiary);
     position: relative;
 }
 
@@ -80,11 +92,7 @@
 .pdf-page-wrapper {
     position: relative;
     margin-bottom: 1rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-}
-
-.pdf-page-wrapper canvas {
-    display: block;
+    box-shadow: var(--shadow-md);
 }
 
 .pdf-page-wrapper canvas {
@@ -98,83 +106,90 @@
     pointer-events: auto !important;
 }
 
-/* textLayer styles come from pdf_viewer.css CDN */
-
 .selection-info {
-    background: #f0fdf4;
-    border: 1px solid #86efac;
-    border-radius: 0.5rem;
-    padding: 1rem;
-    margin-top: 1rem;
+    background: var(--success-soft);
+    border: 1px solid var(--success-border);
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    margin-top: 0.85rem;
+    font-size: 0.875rem;
 }
 
 .selection-info.empty {
-    background: #fef3c7;
-    border-color: #fcd34d;
+    background: var(--warning-soft);
+    border-color: var(--warning-border);
 }
 
 .form-section {
-    background: white;
-    border-radius: 0.75rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
     padding: 1.5rem;
     height: fit-content;
 }
 
 .form-section h3 {
-    margin: 0 0 1.5rem 0;
-    color: #1f2937;
-    font-size: 1.2rem;
+    margin: 0 0 1.25rem;
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    font-weight: 700;
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
 .ollama-status {
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
-    margin-bottom: 1.5rem;
-    font-size: 0.9rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.25rem;
+    font-size: 0.85rem;
+    border: 1px solid transparent;
 }
 
 .ollama-status.connected {
-    background: #d1fae5;
-    color: #065f46;
+    background: var(--success-soft);
+    border-color: var(--success-border);
+    color: var(--success-color);
 }
 
 .ollama-status.disconnected {
-    background: #fee2e2;
-    color: #991b1b;
+    background: var(--error-soft);
+    border-color: var(--error-border);
+    color: var(--error-color);
 }
 
 .groq-status {
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
-    margin-bottom: 1.5rem;
-    font-size: 0.9rem;
-    background: #e0f2fe;
-    color: #0369a1;
-    border: 1px solid #bae6fd;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.25rem;
+    font-size: 0.85rem;
+    background: var(--info-soft);
+    color: var(--info-color);
+    border: 1px solid var(--info-border);
 }
 
-.form-group {
-    margin-bottom: 1.25rem;
-}
+.form-group { margin-bottom: 1.1rem; }
 
 .form-group label {
     display: block;
     font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: #374151;
+    font-size: 0.875rem;
+    margin-bottom: 0.45rem;
+    color: var(--text-primary);
 }
 
 .form-group select,
 .form-group textarea {
     width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #d1d5db;
-    border-radius: 0.5rem;
-    font-size: 1rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.9375rem;
+    background: var(--input-bg);
+    color: var(--text-primary);
 }
 
 .form-group textarea {
@@ -183,96 +198,76 @@
 }
 
 .form-group textarea:read-only {
-    background: #f9fafb;
-}
-
-.btn {
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
-    transition: all 0.2s;
-    font-size: 0.95rem;
-}
-
-.btn-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-}
-
-.btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-}
-
-.btn-secondary {
-    background: #e5e7eb;
-    color: #374151;
+    background: var(--input-disabled-bg);
 }
 
 .btn-capture {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-    color: white;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
     width: 100%;
-    margin-bottom: 1rem;
+    margin-bottom: 0.85rem;
 }
+
+.btn-capture:hover { background: var(--bg-tertiary); }
 
 .btn-group {
     display: flex;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
 }
 
-.btn-group .btn {
-    flex: 1;
-}
+.btn-group .btn { flex: 1; }
 
 .preview-result {
-    background: #f0f9ff;
-    border: 1px solid #bae6fd;
-    border-radius: 0.5rem;
-    padding: 1rem;
+    background: var(--ai-soft);
+    border: 1px solid var(--ai-border);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
     margin-top: 1rem;
 }
 
 .preview-result h4 {
-    margin: 0 0 0.5rem 0;
-    color: #0369a1;
-    font-size: 0.9rem;
+    margin: 0 0 0.4rem;
+    color: var(--secondary-color);
+    font-size: 0.825rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .preview-result p {
     margin: 0;
-    color: #1e40af;
-    font-size: 0.95rem;
-    line-height: 1.5;
+    color: var(--text-primary);
+    font-size: 0.925rem;
+    line-height: 1.55;
 }
 
-.hidden {
-    display: none;
-}
+.hidden { display: none; }
 
 .pdf-selector {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    padding: 1rem 1.5rem;
-    border-radius: 0.75rem;
-    margin-bottom: 1.5rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.25rem;
 }
 
 .pdf-selector label {
-    color: white;
+    color: var(--text-primary);
     font-weight: 600;
+    font-size: 0.85rem;
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
 }
 
 .pdf-selector select {
     width: 100%;
-    padding: 0.75rem;
-    border-radius: 0.5rem;
-    border: none;
-    font-size: 1rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 0.9rem;
 }
 
 @media (max-width: 1024px) {
@@ -310,12 +305,12 @@
     <!-- PDF Viewer Section -->
     <div class="pdf-viewer-section">
         <div class="pdf-viewer-header">
-            <h3>📄 {{ pdf_name }}</h3>
+            <h3>{{ pdf_name }}</h3>
             <div class="pdf-controls">
-                <button type="button" id="prev-page-btn">◀ {% trans "Prev" %}</button>
+                <button type="button" id="prev-page-btn">&larr; {% trans "Prev" %}</button>
                 <span id="page-info">{% blocktrans %}Page 1 of ?{% endblocktrans %}</span>
-                <button type="button" id="next-page-btn">{% trans "Next" %} ▶</button>
-                <button type="button" id="zoom-out-btn">−</button>
+                <button type="button" id="next-page-btn">{% trans "Next" %} &rarr;</button>
+                <button type="button" id="zoom-out-btn">&minus;</button>
                 <span id="zoom-info">100%</span>
                 <button type="button" id="zoom-in-btn">+</button>
             </div>
@@ -325,31 +320,35 @@
         </div>
         <div style="padding: 1rem;">
             <button type="button" class="btn btn-capture" id="clear-selection-btn">
-                🗑️ {% trans "Clear Selection" %}
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-trash"/></svg>
+                <span>{% trans "Clear Selection" %}</span>
             </button>
             <div id="selection-info" class="selection-info empty">
-                <strong>💡 {% trans "Instructions:" %}</strong> {% trans "Click on text lines to select them. Click again to deselect." %}
+                <strong>{% trans "Instructions:" %}</strong> {% trans "Click on text lines to select them. Click again to deselect." %}
             </div>
         </div>
     </div>
 
     <!-- Form Section -->
     <div class="form-section">
-        <h3>🤖 {% trans "AI Text Rephrase" %}</h3>
+        <h3>
+            <svg class="icon icon--md" aria-hidden="true"><use href="#ic-rephrase"/></svg>
+            <span>{% trans "AI Text Rephrase" %}</span>
+        </h3>
 
         {% if ollama_connected %}
         <div class="ollama-status connected">
-            ✅ {% blocktrans with count=ollama_models|length %}Ollama connected! {{ count }} models available.{% endblocktrans %}
+            {% blocktrans with count=ollama_models|length %}Ollama connected! {{ count }} models available.{% endblocktrans %}
         </div>
         {% else %}
         <div class="ollama-status disconnected">
-            ❌ {% trans "Ollama not available. Please start Ollama server." %}
+            {% trans "Ollama not available. Please start Ollama server." %}
         </div>
         {% endif %}
 
         {% if uploaded_pdfs|length > 1 %}
         <div class="pdf-selector">
-            <label>📂 {% trans "Select PDF:" %}</label>
+            <label>{% trans "Select PDF:" %}</label>
             <select name="pdf"
                 data-nav-select="{% url 'rephrase' %}">
 
@@ -416,15 +415,17 @@
 
             <div class="btn-group">
                 <button type="button" class="btn btn-secondary" id="preview-rephrase-btn">
-                    👁️ {% trans "Preview" %}
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-eye"/></svg>
+                    <span>{% trans "Preview" %}</span>
                 </button>
-                <button type="submit" class="btn btn-primary" id="apply-btn" disabled>
-                    ✨ {% trans "Apply Changes" %}
+                <button type="submit" class="btn btn-ai" id="apply-btn" disabled>
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-check"/></svg>
+                    <span>{% trans "Apply Changes" %}</span>
                 </button>
             </div>
 
             <div id="preview-result" class="preview-result hidden">
-                <h4>✅ {% trans "Rephrased Text:" %}</h4>
+                <h4>{% trans "Rephrased Text:" %}</h4>
                 <p id="preview-text"></p>
             </div>
         </form>

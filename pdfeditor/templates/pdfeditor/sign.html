@@ -10,23 +10,23 @@
         {% if uploaded_pdfs|length > 1 %}
         <div class="tool-pdf-selector-bar">
             <label for="pdf-selector">
-                📂 {% trans "Select PDF to Sign:" %}
+                {% trans "Select PDF to Sign:" %}
             </label>
             <select id="pdf-selector" data-nav-select="{% url 'sign' %}">
                 {% for pdf in uploaded_pdfs %}
                 <option value="{{ pdf.id }}" {% if pdf.id == selected_pdf.id %}selected{% endif %}>
-                    📄 {{ pdf.name }} • {{ pdf.size|filesizeformat }}
+                    {{ pdf.name }} • {{ pdf.size|filesizeformat }}
                 </option>
                 {% endfor %}
             </select>
             <p class="picker-hint">
-                💡 {% blocktrans with count=uploaded_pdfs|length %}You have {{ count }} PDFs uploaded. Switch anytime!{% endblocktrans %}
+                {% blocktrans with count=uploaded_pdfs|length %}You have {{ count }} PDFs uploaded. Switch anytime!{% endblocktrans %}
             </p>
         </div>
         {% endif %}
 
         <div class="text-center">
-            <h2 class="tool-page-title">✍️ {% trans "Digital Signature" %}</h2>
+            <h2 class="tool-page-title">{% trans "Digital Signature" %}</h2>
             <p class="tool-page-subtitle">
                 {% trans "Sign your PDF cryptographically with a PKCS#7 signature using your own .p12 certificate." %}
             </p>
@@ -36,7 +36,7 @@
                     <div class="tool-info-value">{{ pdf_name }}</div>
                 </div>
                 <button data-pdf-modal="/media/{{ pdf_path_relative }}" class="btn btn-preview tool-info-bar-divider">
-                    👁️ {% trans "Preview" %}
+                    {% trans "Preview" %}
                 </button>
             </div>
         </div>
@@ -66,7 +66,7 @@
 
             <div class="form-field">
                 <label class="form-field-label" for="{{ form.p12_password.id_for_label }}">
-                    🔑 {% trans "Certificate password" %}
+                    {% trans "Certificate password" %}
                 </label>
                 {{ form.p12_password }}
                 {% if form.p12_password.errors %}<div class="form-field-error">{{ form.p12_password.errors }}</div>{% endif %}
@@ -75,7 +75,7 @@
             <div class="sign-row">
                 <div class="form-field form-field--half">
                     <label class="form-field-label" for="{{ form.page.id_for_label }}">
-                        📄 {% trans "Page" %}
+                        {% trans "Page" %}
                     </label>
                     {{ form.page }}
                     {% if form.page.errors %}<div class="form-field-error">{{ form.page.errors }}</div>{% endif %}
@@ -119,7 +119,7 @@
                 <label class="checkbox-row">
                     {{ form.embed_validation_info }}
                     <span>
-                        🔐 {{ form.embed_validation_info.label }}
+                        {{ form.embed_validation_info.label }}
                         <small class="form-field-help">{{ form.embed_validation_info.help_text }}</small>
                     </span>
                 </label>
@@ -141,7 +141,7 @@
                     ← {% trans "Back" %}
                 </a>
                 <button type="submit" class="btn btn-primary">
-                    ✍️ {% trans "Sign PDF" %}
+                    {% trans "Sign PDF" %}
                 </button>
             </div>
         </form>
@@ -152,24 +152,24 @@
     .form-field { margin-bottom: 1.25rem; }
     .form-field-label {
         display: block; font-weight: 600; margin-bottom: 0.4rem;
-        color: var(--text-primary, #1f2937);
+        color: var(--text-primary);
     }
     .form-field input[type="password"],
     .form-field input[type="number"],
     .form-field input[type="text"],
     .form-field input[type="file"],
     .form-field select {
-        width: 100%; padding: 0.625rem; border: 1px solid #d1d5db;
+        width: 100%; padding: 0.625rem; border: 1px solid var(--input-border);
         border-radius: 0.5rem; font-size: 1rem; box-sizing: border-box;
     }
     .form-field-help {
-        display: block; margin-top: 0.35rem; color: #6b7280; font-size: 0.875rem;
+        display: block; margin-top: 0.35rem; color: var(--text-secondary); font-size: 0.875rem;
     }
     .form-field-error {
-        color: #b91c1c; font-size: 0.875rem; margin-top: 0.25rem;
+        color: var(--error-color); font-size: 0.875rem; margin-top: 0.25rem;
     }
     .alert-box--error {
-        background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+        background: var(--error-soft); border: 1px solid var(--error-border); color: var(--error-color);
         padding: 0.75rem 1rem; border-radius: 0.5rem; margin-bottom: 1rem;
     }
     .sign-row {

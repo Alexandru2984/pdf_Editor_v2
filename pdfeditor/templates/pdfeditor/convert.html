@@ -10,23 +10,23 @@
         {% if uploaded_pdfs|length > 1 %}
         <div class="tool-pdf-selector-bar">
             <label for="pdf-selector">
-                📂 {% trans "Select PDF to Convert:" %}
+                {% trans "Select PDF to Convert:" %}
             </label>
             <select id="pdf-selector" data-nav-select="{% url 'convert' %}">
                 {% for pdf in uploaded_pdfs %}
                 <option value="{{ pdf.id }}" {% if pdf.id == selected_pdf.id %}selected{% endif %}>
-                    📄 {{ pdf.name }} • {{ pdf.size|filesizeformat }}
+                    {{ pdf.name }} • {{ pdf.size|filesizeformat }}
                 </option>
                 {% endfor %}
             </select>
             <p class="picker-hint">
-                💡 {% blocktrans with count=uploaded_pdfs|length %}You have {{ count }} PDFs uploaded. Switch anytime!{% endblocktrans %}
+                {% blocktrans with count=uploaded_pdfs|length %}You have {{ count }} PDFs uploaded. Switch anytime!{% endblocktrans %}
             </p>
         </div>
         {% endif %}
 
         <div class="text-center">
-            <h2 class="tool-page-title">📝 {% trans "Convert PDF to Word" %}</h2>
+            <h2 class="tool-page-title">{% trans "Convert PDF to Word" %}</h2>
             <p class="tool-page-subtitle">
                 {% trans "Export your PDF as a .docx file you can edit in Word, LibreOffice, or Google Docs." %}
             </p>
@@ -36,7 +36,7 @@
                     <div class="tool-info-value">{{ pdf_name }}</div>
                 </div>
                 <button data-pdf-modal="/media/{{ pdf_path_relative }}" class="btn btn-preview tool-info-bar-divider">
-                    👁️ {% trans "Preview" %}
+                    {% trans "Preview" %}
                 </button>
             </div>
         </div>
@@ -49,7 +49,7 @@
                 {% trans "Layout is preserved best on simple, text-based documents. Complex layouts (multi-column, tables, equations) may need cleanup after conversion." %}
             </p>
             <p style="margin-top: 0.5rem;">
-                <strong>⚠️ {% trans "Scanned PDFs:" %}</strong>
+                <strong>{% trans "Scanned PDFs:" %}</strong>
                 {% trans "If your PDF has no extractable text (it's a scan), run OCR first — otherwise the .docx will be empty." %}
             </p>
         </div>
@@ -66,7 +66,7 @@
                     ← {% trans "Back" %}
                 </a>
                 <button type="submit" class="btn btn-primary">
-                    📝 {% trans "Convert to Word" %}
+                    {% trans "Convert to Word" %}
                 </button>
             </div>
         </form>
@@ -75,9 +75,9 @@
 
 <style>
     .convert-info-box {
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
-        color: #1e40af;
+        background: var(--info-soft);
+        border: 1px solid var(--info-border);
+        color: var(--info-color);
         padding: 1rem 1.25rem;
         border-radius: 0.5rem;
         margin-bottom: 1.25rem;
@@ -85,9 +85,9 @@
         line-height: 1.5;
     }
     .alert-box--error {
-        background: #fef2f2;
-        border: 1px solid #fecaca;
-        color: #991b1b;
+        background: var(--error-soft);
+        border: 1px solid var(--error-border);
+        color: var(--error-color);
         padding: 0.75rem 1rem;
         border-radius: 0.5rem;
         margin-bottom: 1rem;

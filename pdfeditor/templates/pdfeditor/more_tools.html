@@ -8,8 +8,7 @@
 <div id="more-tools-modal">
     <div id="pdf-list-view" class="mt-list-view">
         <div class="mt-hero">
-            <div class="mt-hero-badge">✨ PDF Editor 2.0</div>
-            <div class="mt-hero-icon">🛠️</div>
+            <div class="mt-hero-badge">PDF Workbench</div>
             <h2>{% trans "Advanced PDF Command Center" %}</h2>
             <p>{% trans "Extract text, run OCR, generate AI summaries, and launch specialized tools side-by-side with live preview" %}</p>
         </div>
@@ -18,7 +17,9 @@
             {% for pdf in uploaded_pdfs %}
             <div class="mt-pdf-card pdf-card" data-pdf-id="{{ pdf.id }}" data-pdf-name="{{ pdf.name }}" data-pdf-url="{% url 'pdf_preview' pdf.id %}">
                 <div class="mt-pdf-card-row">
-                    <div class="mt-pdf-card-icon">📄</div>
+                    <div class="mt-pdf-card-icon" aria-hidden="true">
+                        <svg class="icon icon--md"><use href="#ic-file"/></svg>
+                    </div>
                     <div class="mt-pdf-card-info">
                         <h4 title="{{ pdf.name }}">{{ pdf.name }}</h4>
                         <p>{{ pdf.size|filesizeformat }}</p>
@@ -26,7 +27,8 @@
                 </div>
                 <div class="mt-pdf-card-action">
                     <button type="button" class="select-pdf-btn btn btn-primary">
-                        {% trans "Select & Preview" %} →
+                        <span>{% trans "Select & Preview" %}</span>
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
                     </button>
                 </div>
             </div>
@@ -37,19 +39,30 @@
     <div id="pdf-tools-view" class="mt-tools-view" style="display: none;">
         <div class="mt-tools-header">
             <button type="button" id="back-to-list-btn" class="btn mt-back-btn">
-                ← {% trans "Back to List" %}
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-left"/></svg>
+                <span>{% trans "Back to List" %}</span>
             </button>
-            <div class="mt-tools-title" id="selected-pdf-heading">
-                ✨ PDF Editor 2.0
-            </div>
+            <div class="mt-tools-title" id="selected-pdf-heading">PDF Workbench</div>
         </div>
 
         <div class="mt-tabs-bar">
             <div class="mt-tabs-nav">
-                <button type="button" class="tab-btn active" data-tab="extract">📄 {% trans "Extract Text" %}</button>
-                <button type="button" class="tab-btn" data-tab="ocr">🔍 {% trans "OCR" %}</button>
-                <button type="button" class="tab-btn" data-tab="summarize">🧠 {% trans "AI Summary" %}</button>
-                <button type="button" class="tab-btn" data-tab="quick-tools">🧰 {% trans "Quick Launch" %}</button>
+                <button type="button" class="tab-btn active" data-tab="extract">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-file-text"/></svg>
+                    <span>{% trans "Extract Text" %}</span>
+                </button>
+                <button type="button" class="tab-btn" data-tab="ocr">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-scan"/></svg>
+                    <span>{% trans "OCR" %}</span>
+                </button>
+                <button type="button" class="tab-btn" data-tab="summarize">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-summarize"/></svg>
+                    <span>{% trans "AI Summary" %}</span>
+                </button>
+                <button type="button" class="tab-btn" data-tab="quick-tools">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-layers"/></svg>
+                    <span>{% trans "Quick Launch" %}</span>
+                </button>
             </div>
         </div>
 
@@ -59,9 +72,9 @@
                     <div class="mt-pane-header">
                         <h3>{% trans "PDF Preview" %}</h3>
                         <div class="mt-page-controls">
-                            <button type="button" id="prev-page-btn" class="btn btn-secondary">← {% trans "Prev" %}</button>
+                            <button type="button" id="prev-page-btn" class="btn btn-secondary">&larr; {% trans "Prev" %}</button>
                             <span id="page-indicator" class="mt-page-indicator">{% blocktrans with current=1 total=1 %}Page {{ current }} of {{ total }}{% endblocktrans %}</span>
-                            <button type="button" id="next-page-btn" class="btn btn-secondary">{% trans "Next" %} →</button>
+                            <button type="button" id="next-page-btn" class="btn btn-secondary">{% trans "Next" %} &rarr;</button>
                         </div>
                     </div>
                     <div id="pdf-preview-container" class="mt-pdf-preview">
@@ -72,67 +85,66 @@
                 <div class="mt-tabs-pane">
                     <div id="panel-extract" class="tab-panel mt-tab-panel active">
                         <div class="mt-pane-header">
-                            <h3>📄 {% trans "Extract Text" %}</h3>
+                            <h3>{% trans "Extract Text" %}</h3>
                             <button type="button" id="extract-text-btn" class="btn btn-primary">{% trans "Extract Now" %}</button>
                         </div>
                         <textarea id="extracted-text-area" class="mt-text-area" readonly placeholder="{% trans "Click 'Extract Now' to extract text from PDF..." %}"></textarea>
                         <div id="extract-actions" class="mt-tab-actions">
-                            <button type="button" id="copy-extract-btn" class="btn btn-secondary">📋 {% trans "Copy" %}</button>
-                            <a href="{% url 'download_text' %}" class="btn btn-primary" style="text-decoration: none;">📥 {% trans "Download" %}</a>
+                            <button type="button" id="copy-extract-btn" class="btn btn-secondary">{% trans "Copy" %}</button>
+                            <a href="{% url 'download_text' %}" class="btn btn-primary">{% trans "Download" %}</a>
                         </div>
                     </div>
 
                     <div id="panel-ocr" class="tab-panel mt-tab-panel">
                         <div class="mt-pane-header">
-                            <h3>🔍 {% trans "OCR to Text" %}</h3>
+                            <h3>{% trans "OCR to Text" %}</h3>
                             <button type="button" id="ocr-text-btn" class="btn btn-primary">{% trans "Start OCR" %}</button>
                         </div>
                         <textarea id="ocr-text-area" class="mt-text-area" readonly placeholder="{% trans "Click 'Start OCR' to extract text via OCR..." %}"></textarea>
                         <div id="ocr-actions" class="mt-tab-actions">
-                            <button type="button" id="copy-ocr-btn" class="btn btn-secondary">📋 {% trans "Copy" %}</button>
-                            <a href="{% url 'download_text' %}" class="btn btn-primary" style="text-decoration: none;">📥 {% trans "Download" %}</a>
+                            <button type="button" id="copy-ocr-btn" class="btn btn-secondary">{% trans "Copy" %}</button>
+                            <a href="{% url 'download_text' %}" class="btn btn-primary">{% trans "Download" %}</a>
                         </div>
                     </div>
 
                     <div id="panel-summarize" class="tab-panel mt-tab-panel">
                         <div class="mt-pane-header" style="flex-wrap: wrap; gap: 0.5rem;">
-                            <h3>🧠 {% trans "AI Document Summary" %}</h3>
+                            <h3>{% trans "AI Document Summary" %}</h3>
                             <div style="display: flex; gap: 0.5rem; align-items: center;">
                                 <select id="summarize-lang-select" class="select-input" style="padding: 0.45rem 0.75rem; width: auto;">
                                     {% for code, label in summary_languages %}
                                     <option value="{{ code }}">{{ label }}</option>
                                     {% endfor %}
                                 </select>
-                                <button type="button" id="summarize-text-btn" class="btn btn-ai">✨ {% trans "Summarize" %}</button>
+                                <button type="button" id="summarize-text-btn" class="btn btn-ai">{% trans "Summarize" %}</button>
                             </div>
                         </div>
                         <textarea id="summarize-text-area" class="mt-text-area" readonly placeholder="{% trans "Click 'Summarize' to generate an executive summary of this PDF..." %}"></textarea>
                         <div id="summarize-actions" class="mt-tab-actions">
-                            <button type="button" id="copy-summarize-btn" class="btn btn-secondary">📋 {% trans "Copy" %}</button>
-                            <a href="{% url 'download_text' %}" class="btn btn-primary" style="text-decoration: none;">📥 {% trans "Download" %}</a>
+                            <button type="button" id="copy-summarize-btn" class="btn btn-secondary">{% trans "Copy" %}</button>
+                            <a href="{% url 'download_text' %}" class="btn btn-primary">{% trans "Download" %}</a>
                         </div>
                     </div>
 
                     <div id="panel-quick-tools" class="tab-panel mt-tab-panel">
-                        <h3 style="margin: 0 0 1rem 0; color: var(--text-primary);">🧰 {% trans "Open Selected PDF in Tool" %}</h3>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem;">
-                            <a data-tool-base="{% url 'edit' %}" href="{% url 'edit' %}" class="btn btn-secondary quick-tool-link">✏️ {% trans "Find & Replace" %}</a>
-                            <a data-tool-base="{% url 'rephrase' %}" href="{% url 'rephrase' %}" class="btn btn-ai quick-tool-link">🤖 {% trans "AI Rephrase" %}</a>
-                            <a data-tool-base="{% url 'split' %}" href="{% url 'split' %}" class="btn btn-secondary quick-tool-link">✂️ {% trans "Split PDF" %}</a>
-                            <a data-tool-base="{% url 'compress' %}" href="{% url 'compress' %}" class="btn btn-secondary quick-tool-link">📦 {% trans "Compress" %}</a>
-                            <a data-tool-base="{% url 'watermark' %}" href="{% url 'watermark' %}" class="btn btn-secondary quick-tool-link">💧 {% trans "Watermark" %}</a>
-                            <a data-tool-base="{% url 'rotate' %}" href="{% url 'rotate' %}" class="btn btn-secondary quick-tool-link">🔄 {% trans "Rotate Pages" %}</a>
-                            <a data-tool-base="{% url 'page_numbers' %}" href="{% url 'page_numbers' %}" class="btn btn-secondary quick-tool-link">🔢 {% trans "Page Numbers" %}</a>
-                            <a data-tool-base="{% url 'reorder' %}" href="{% url 'reorder' %}" class="btn btn-secondary quick-tool-link">📑 {% trans "Reorder Pages" %}</a>
-                            <a data-tool-base="{% url 'crop' %}" href="{% url 'crop' %}" class="btn btn-secondary quick-tool-link">✂️ {% trans "Crop Pages" %}</a>
-                            <a data-tool-base="{% url 'redact' %}" href="{% url 'redact' %}" class="btn btn-secondary quick-tool-link">⬛ {% trans "Redact Text" %}</a>
-                            <a data-tool-base="{% url 'protect' %}" href="{% url 'protect' %}" class="btn btn-secondary quick-tool-link">🔒 {% trans "Protect PDF" %}</a>
-                            <a data-tool-base="{% url 'metadata' %}" href="{% url 'metadata' %}" class="btn btn-secondary quick-tool-link">🏷️ {% trans "Edit Metadata" %}</a>
+                        <h3 style="margin: 0 0 1rem 0; color: var(--text-primary);">{% trans "Open Selected PDF in Tool" %}</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.65rem;">
+                            <a data-tool-base="{% url 'edit' %}" href="{% url 'edit' %}" class="btn btn-secondary quick-tool-link">{% trans "Find & Replace" %}</a>
+                            <a data-tool-base="{% url 'rephrase' %}" href="{% url 'rephrase' %}" class="btn btn-ai quick-tool-link">{% trans "AI Rephrase" %}</a>
+                            <a data-tool-base="{% url 'split' %}" href="{% url 'split' %}" class="btn btn-secondary quick-tool-link">{% trans "Split PDF" %}</a>
+                            <a data-tool-base="{% url 'compress' %}" href="{% url 'compress' %}" class="btn btn-secondary quick-tool-link">{% trans "Compress" %}</a>
+                            <a data-tool-base="{% url 'watermark' %}" href="{% url 'watermark' %}" class="btn btn-secondary quick-tool-link">{% trans "Watermark" %}</a>
+                            <a data-tool-base="{% url 'rotate' %}" href="{% url 'rotate' %}" class="btn btn-secondary quick-tool-link">{% trans "Rotate Pages" %}</a>
+                            <a data-tool-base="{% url 'page_numbers' %}" href="{% url 'page_numbers' %}" class="btn btn-secondary quick-tool-link">{% trans "Page Numbers" %}</a>
+                            <a data-tool-base="{% url 'reorder' %}" href="{% url 'reorder' %}" class="btn btn-secondary quick-tool-link">{% trans "Reorder Pages" %}</a>
+                            <a data-tool-base="{% url 'crop' %}" href="{% url 'crop' %}" class="btn btn-secondary quick-tool-link">{% trans "Crop Pages" %}</a>
+                            <a data-tool-base="{% url 'redact' %}" href="{% url 'redact' %}" class="btn btn-secondary quick-tool-link">{% trans "Redact Text" %}</a>
+                            <a data-tool-base="{% url 'protect' %}" href="{% url 'protect' %}" class="btn btn-secondary quick-tool-link">{% trans "Protect PDF" %}</a>
+                            <a data-tool-base="{% url 'metadata' %}" href="{% url 'metadata' %}" class="btn btn-secondary quick-tool-link">{% trans "Edit Metadata" %}</a>
                         </div>
                     </div>
 
                     <div id="loading-indicator" class="mt-loading">
-                        <div class="mt-loading-icon">⏳</div>
                         <p style="color: var(--text-secondary);">{% trans "Processing... This may take a moment." %}</p>
                     </div>
                 </div>
@@ -170,7 +182,7 @@ document.querySelectorAll('.pdf-card').forEach(card => {
         currentPdfUrl = this.dataset.pdfUrl;
         const nameEl = document.getElementById('selected-pdf-heading');
         if (nameEl) {
-            nameEl.textContent = '📄 ' + (this.dataset.pdfName || 'PDF Editor 2.0');
+            nameEl.textContent = this.dataset.pdfName || 'PDF Workbench';
         }
         document.querySelectorAll('.quick-tool-link').forEach(link => {
             const base = link.getAttribute('data-tool-base');
@@ -316,7 +328,7 @@ function copyFromTextarea(textareaId, btn) {
         document.execCommand('copy');
     }
     const original = btn.textContent;
-    btn.textContent = '✅ {% trans "Copied!" %}';
+    btn.textContent = '{% trans "Copied!" %}';
     setTimeout(() => btn.textContent = original, 2000);
 }
 

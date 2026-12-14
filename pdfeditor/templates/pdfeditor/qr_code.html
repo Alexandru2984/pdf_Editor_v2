@@ -9,12 +9,12 @@
         {% if uploaded_pdfs|length > 1 %}
         <div class="tool-pdf-selector-bar">
             <label for="pdf-selector">
-                📂 {% trans "Select PDF:" %}
+                {% trans "Select PDF:" %}
             </label>
             <select id="pdf-selector" data-nav-select="{% url 'qr_code' %}">
                 {% for pdf in uploaded_pdfs %}
                 <option value="{{ pdf.id }}" {% if pdf.id == selected_pdf.id %}selected{% endif %}>
-                    📄 {{ pdf.name }} • {{ pdf.size|filesizeformat }}
+                    {{ pdf.name }} • {{ pdf.size|filesizeformat }}
                 </option>
                 {% endfor %}
             </select>
@@ -22,7 +22,7 @@
         {% endif %}
 
         <div class="text-center">
-            <h2 class="tool-page-title">📱 {% trans "Add QR Code Stamp" %}</h2>
+            <h2 class="tool-page-title">{% trans "Add QR Code Stamp" %}</h2>
             <p class="tool-page-subtitle">{% trans "Stamp a scannable verification QR code onto:" %} <strong>{{ pdf_name }}</strong></p>
         </div>
     </div>
@@ -77,9 +77,9 @@
             <div class="tool-form-actions">
                 <a href="{% url 'dashboard' %}" class="btn btn-secondary">← {% trans "Back" %}</a>
                 <button type="button" data-pdf-modal="/media/{{ pdf_path_relative }}" class="btn btn-preview">
-                    👁️ {% trans "Preview Source PDF" %}
+                    {% trans "Preview Source PDF" %}
                 </button>
-                <button type="submit" class="btn btn-primary">📱 {% trans "Apply QR Stamp" %}</button>
+                <button type="submit" class="btn btn-primary">{% trans "Apply QR Stamp" %}</button>
             </div>
         </form>
     </div>

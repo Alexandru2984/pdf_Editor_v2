@@ -6,14 +6,14 @@
 {% block content %}
 <div class="preview-container" style="--tool-max-width: 900px;">
     <div class="preview-header result-success-header">
-        <div class="result-success-icon">📱</div>
+        <div class="result-success-icon" aria-hidden="true"><svg class="icon icon--lg"><use href="#ic-check"/></svg></div>
         <h2>{% trans "QR Code Stamp Added!" %}</h2>
         <p>{% trans "Your PDF now includes a scannable QR code stamp." %}</p>
     </div>
 
     <div class="pdf-viewer-wrapper">
         <div class="result-file-row">
-            <div class="result-file-icon">📄</div>
+            <div class="result-file-icon" aria-hidden="true"><svg class="icon icon--md"><use href="#ic-file"/></svg></div>
             <div class="result-file-info">
                 <div class="result-file-name">{{ pdf_filename }}</div>
                 <div class="result-file-meta">{% trans "Size:" %} {{ size|filesizeformat }}</div>
@@ -25,10 +25,10 @@
                 ← {% trans "Dashboard" %}
             </a>
             <button data-pdf-modal="/media/{{ pdf_path_relative }}" class="btn btn-preview">
-                👁️ {% trans "Preview Stamped PDF" %}
+                {% trans "Preview Stamped PDF" %}
             </button>
             <a href="{% url 'download_qr_code' %}" class="btn btn-primary">
-                📥 {% trans "Download Stamped PDF" %}
+                {% trans "Download Stamped PDF" %}
             </a>
         </div>
 

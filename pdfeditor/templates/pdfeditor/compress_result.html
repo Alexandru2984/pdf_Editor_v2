@@ -6,27 +6,29 @@
 {% block content %}
 <div class="preview-container" style="--tool-max-width: 900px;">
     <div class="preview-header result-success-header">
-        <div class="result-success-icon">✅</div>
+        <div class="result-success-icon" aria-hidden="true">
+            <svg class="icon icon--lg"><use href="#ic-check"/></svg>
+        </div>
         <h2>{% trans "PDF Compressed Successfully!" %}</h2>
         <p>{% blocktrans with ratio=compression_ratio|floatformat:1 %}Reduced file size by <strong>{{ ratio }}%</strong>{% endblocktrans %}</p>
     </div>
 
     <div class="pdf-viewer-wrapper">
-        <h3 class="result-section-title">📊 {% trans "Compression Results:" %}</h3>
+        <h3 class="result-section-title">{% trans "Compression Results:" %}</h3>
 
         <div class="result-stats-grid">
             <div class="result-stat-card result-stat-card--warm">
-                <div class="stat-label">📄 {% trans "Original Size" %}</div>
+                <div class="stat-label">{% trans "Original Size" %}</div>
                 <div class="stat-value">{{ original_size|filesizeformat }}</div>
             </div>
 
             <div class="result-stat-card result-stat-card--success">
-                <div class="stat-label">📦 {% trans "Compressed Size" %}</div>
+                <div class="stat-label">{% trans "Compressed Size" %}</div>
                 <div class="stat-value">{{ compressed_size|filesizeformat }}</div>
             </div>
 
             <div class="result-stat-card result-stat-card--violet">
-                <div class="stat-label">💾 {% trans "Space Saved" %}</div>
+                <div class="stat-label">{% trans "Space Saved" %}</div>
                 <div class="stat-value">{{ saved_bytes|filesizeformat }}</div>
             </div>
         </div>
@@ -42,7 +44,9 @@
         </div>
 
         <div class="result-file-row">
-            <div class="result-file-icon">📄</div>
+            <div class="result-file-icon" aria-hidden="true">
+                <svg class="icon icon--md"><use href="#ic-file"/></svg>
+            </div>
             <div class="result-file-info">
                 <div class="result-file-name">{{ compressed_filename }}</div>
                 <div class="result-file-meta">{% trans "Ready to download" %}</div>
@@ -51,13 +55,16 @@
 
         <div class="result-actions">
             <a href="{% url 'dashboard' %}" class="btn btn-secondary">
-                ← {% trans "Dashboard" %}
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-left"/></svg>
+                <span>{% trans "Dashboard" %}</span>
             </a>
-            <button data-pdf-modal="/media/{{ pdf_path_relative }}" class="btn btn-preview">
-                👁️ {% trans "Preview Compressed PDF" %}
+            <button type="button" data-pdf-modal="/media/{{ pdf_path_relative }}" class="btn btn-preview">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-eye"/></svg>
+                <span>{% trans "Preview Compressed PDF" %}</span>
             </button>
             <a href="{% url 'download_compressed' %}" class="btn btn-primary">
-                📥 {% trans "Download Compressed PDF" %}
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-download"/></svg>
+                <span>{% trans "Download Compressed PDF" %}</span>
             </a>
         </div>
 

@@ -5,7 +5,7 @@
 {% block content %}
 <div class="preview-container" style="--tool-max-width: 900px;">
     <div class="preview-header result-success-header">
-        <div class="result-success-icon">✅</div>
+        <div class="result-success-icon" aria-hidden="true"><svg class="icon icon--lg"><use href="#ic-check"/></svg></div>
         <h2>PDFs Merged Successfully!</h2>
         <p>Combined <strong>{{ merged_count }}</strong> PDF{{ merged_count|pluralize }} into one document</p>
     </div>
@@ -14,7 +14,7 @@
         <h3 class="result-section-title" style="text-align: left;">📄 Merged File:</h3>
 
         <div class="result-file-row">
-            <div class="result-file-icon">📄</div>
+            <div class="result-file-icon" aria-hidden="true"><svg class="icon icon--md"><use href="#ic-file"/></svg></div>
             <div class="result-file-info">
                 <div class="result-file-name">{{ merged_filename }}</div>
                 <div class="result-file-meta">Size: {{ merged_size|filesizeformat }}</div>

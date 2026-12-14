@@ -5,15 +5,17 @@
 
 {% block content %}
 <div class="card">
-    <h2>📤 {% trans "Upload PDF" %}</h2>
-    <p>{% trans "Select the PDF file you want to edit." %}</p>
+    <h2>{% trans "Upload PDF" %}</h2>
+    <p class="tool-section-helper">{% trans "Select the PDF file you want to edit." %}</p>
 
     <form method="post" enctype="multipart/form-data" class="upload-form" data-pdf-upload>
         {% csrf_token %}
 
         <div class="form-group">
             <label for="pdf_file" class="file-label">
-                <span class="file-icon">📁</span>
+                <span class="file-icon" aria-hidden="true">
+                    <svg class="icon icon--md"><use href="#ic-upload"/></svg>
+                </span>
                 <span class="file-text">{% trans "Choose PDF file(s)" %}</span>
             </label>
             <input type="file"
@@ -29,7 +31,10 @@
 
         {% include 'pdfeditor/includes/upload_feedback.html' %}
 
-        <button type="submit" id="upload-submit-btn" class="btn btn-primary">{% trans "Upload and continue" %} →</button>
+        <button type="submit" id="upload-submit-btn" class="btn btn-primary">
+            <span>{% trans "Upload and continue" %}</span>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+        </button>
     </form>
 </div>
 

@@ -8,7 +8,7 @@
 <div class="preview-container" style="--tool-max-width: 1100px;">
     <div class="preview-header">
         <div class="text-center">
-            <h1 class="tool-page-title">🧩 {% trans "Images to PDF" %}</h1>
+            <h1 class="tool-page-title">{% trans "Images to PDF" %}</h1>
             <p class="tool-page-subtitle">
                 {% trans "Combine PNG, JPG, BMP, TIFF, WEBP, or GIF images into a single PDF. Drag thumbnails to reorder." %}
             </p>
@@ -32,7 +32,7 @@
                 <div class="img2pdf-picker">
                     <input type="file" id="image-input" name="images" accept="image/*" multiple style="display: none;">
                     <button type="button" class="btn btn-primary" id="btn-add-images">
-                        ➕ {% trans "Add Images" %}
+                        {% trans "Add Images" %}
                     </button>
                     <span id="img2pdf-count" class="img2pdf-count">{% trans "No images selected" %}</span>
                 </div>
@@ -64,7 +64,7 @@
             <div class="tool-form-actions">
                 <a href="{{ seo.home_url }}" class="btn btn-secondary">← {% trans "Back" %}</a>
                 <button type="submit" class="btn btn-primary" id="btn-build" disabled>
-                    🧩 {% trans "Build PDF" %}
+                    {% trans "Build PDF" %}
                 </button>
             </div>
         </form>
@@ -184,9 +184,9 @@
 
 <style>
 .img2pdf-info-box {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    color: #1e40af;
+    background: var(--info-soft);
+    border: 1px solid var(--info-border);
+    color: var(--info-color);
     padding: 0.875rem 1rem;
     border-radius: 0.5rem;
     margin-bottom: 1rem;
@@ -200,7 +200,7 @@
     flex-wrap: wrap;
 }
 .img2pdf-count {
-    color: #6b7280;
+    color: var(--text-secondary);
     font-size: 0.95rem;
 }
 .img2pdf-grid {
@@ -212,14 +212,14 @@
 }
 .img2pdf-empty {
     text-align: center;
-    color: #9ca3af;
+    color: var(--text-light);
     margin: 1.5rem 0;
     font-style: italic;
 }
 .img2pdf-card {
     position: relative;
-    background: #ffffff;
-    border: 2px solid #e5e7eb;
+    background: var(--bg-primary);
+    border: 2px solid var(--border-color);
     border-radius: 0.5rem;
     overflow: hidden;
     cursor: grab;
@@ -227,24 +227,24 @@
     user-select: none;
 }
 .img2pdf-card:hover {
-    border-color: #6366f1;
-    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px var(--accent-soft);
 }
 .img2pdf-card:active {
     cursor: grabbing;
 }
 .img2pdf-card--ghost {
     opacity: 0.4;
-    background: #f3f4f6;
+    background: var(--bg-secondary);
 }
 .img2pdf-card--chosen {
-    border-color: #6366f1;
+    border-color: var(--primary-color);
 }
 .img2pdf-card--drag {
     transform: rotate(2deg);
 }
 .img2pdf-thumb {
-    background: #f3f4f6;
+    background: var(--bg-secondary);
     aspect-ratio: 1 / 1;
     display: flex;
     align-items: center;
@@ -259,8 +259,8 @@
 }
 .img2pdf-label {
     padding: 0.4rem 0.5rem;
-    background: #f9fafb;
-    border-top: 1px solid #e5e7eb;
+    background: var(--bg-canvas);
+    border-top: 1px solid var(--border-color);
     font-size: 0.85rem;
     display: flex;
     align-items: center;
@@ -268,11 +268,11 @@
 }
 .img2pdf-pos {
     font-weight: 700;
-    color: #6366f1;
+    color: var(--primary-color);
     flex-shrink: 0;
 }
 .img2pdf-name {
-    color: #6b7280;
+    color: var(--text-secondary);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -299,7 +299,7 @@
     transition: background 0.15s, transform 0.15s;
 }
 .img2pdf-delete-btn:hover {
-    background: #dc2626;
+    background: var(--error-color);
     transform: scale(1.1);
 }
 .form-group {

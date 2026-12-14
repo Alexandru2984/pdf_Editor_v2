@@ -15,7 +15,7 @@
         <select id="pdf-selector" data-nav-select="{% url 'edit' %}">
             {% for pdf in uploaded_pdfs %}
             <option value="{{ pdf.id }}" {% if pdf.id == selected_pdf.id %}selected{% endif %}>
-                📄 {{ pdf.name }} • {{ pdf.size|filesizeformat }}
+                {{ pdf.name }} • {{ pdf.size|filesizeformat }}
             </option>
             {% endfor %}
         </select>

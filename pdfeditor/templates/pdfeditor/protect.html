@@ -10,23 +10,23 @@
         {% if uploaded_pdfs|length > 1 %}
         <div class="tool-pdf-selector-bar">
             <label for="pdf-selector">
-                📂 {% trans "Select PDF to Protect:" %}
+                {% trans "Select PDF to Protect:" %}
             </label>
             <select id="pdf-selector" data-nav-select="{% url 'protect' %}">
                 {% for pdf in uploaded_pdfs %}
                 <option value="{{ pdf.id }}" {% if pdf.id == selected_pdf.id %}selected{% endif %}>
-                    📄 {{ pdf.name }} • {{ pdf.size|filesizeformat }}
+                    {{ pdf.name }} • {{ pdf.size|filesizeformat }}
                 </option>
                 {% endfor %}
             </select>
             <p class="picker-hint">
-                💡 {% blocktrans with count=uploaded_pdfs|length %}You have {{ count }} PDFs uploaded. Switch anytime!{% endblocktrans %}
+                {% blocktrans with count=uploaded_pdfs|length %}You have {{ count }} PDFs uploaded. Switch anytime!{% endblocktrans %}
             </p>
         </div>
         {% endif %}
 
         <div class="text-center">
-            <h2 class="tool-page-title">🔒 {% trans "Password Protect PDF" %}</h2>
+            <h2 class="tool-page-title">{% trans "Password Protect PDF" %}</h2>
             <p class="tool-page-subtitle">
                 {% trans "Encrypt your PDF with AES-256. The reader will require this password to open it." %}
             </p>
@@ -36,7 +36,7 @@
                     <div class="tool-info-value">{{ pdf_name }}</div>
                 </div>
                 <button data-pdf-modal="/media/{{ pdf_path_relative }}" class="btn btn-preview tool-info-bar-divider">
-                    👁️ {% trans "Preview" %}
+                    {% trans "Preview" %}
                 </button>
             </div>
         </div>
@@ -52,7 +52,7 @@
 
             <div class="form-field">
                 <label class="form-field-label" for="{{ form.user_password.id_for_label }}">
-                    🔑 {% trans "Password" %}
+                    {% trans "Password" %}
                 </label>
                 {{ form.user_password }}
                 <small class="form-field-help">
@@ -63,7 +63,7 @@
 
             <div class="form-field">
                 <label class="form-field-label" for="{{ form.user_password_confirm.id_for_label }}">
-                    🔐 {% trans "Confirm password" %}
+                    {% trans "Confirm password" %}
                 </label>
                 {{ form.user_password_confirm }}
                 {% if form.user_password_confirm.errors %}<div class="form-field-error">{{ form.user_password_confirm.errors }}</div>{% endif %}
@@ -74,7 +74,7 @@
                     ← {% trans "Back" %}
                 </a>
                 <button type="submit" class="btn btn-primary">
-                    🔒 {% trans "Protect PDF" %}
+                    {% trans "Protect PDF" %}
                 </button>
             </div>
         </form>
@@ -89,12 +89,12 @@
         display: block;
         font-weight: 600;
         margin-bottom: 0.4rem;
-        color: var(--text-primary, #1f2937);
+        color: var(--text-primary);
     }
     .form-field input[type="password"] {
         width: 100%;
         padding: 0.625rem;
-        border: 1px solid #d1d5db;
+        border: 1px solid var(--input-border);
         border-radius: 0.5rem;
         font-size: 1rem;
         box-sizing: border-box;
@@ -102,18 +102,18 @@
     .form-field-help {
         display: block;
         margin-top: 0.35rem;
-        color: #6b7280;
+        color: var(--text-secondary);
         font-size: 0.875rem;
     }
     .form-field-error {
-        color: #b91c1c;
+        color: var(--error-color);
         font-size: 0.875rem;
         margin-top: 0.25rem;
     }
     .alert-box--error {
-        background: #fef2f2;
-        border: 1px solid #fecaca;
-        color: #991b1b;
+        background: var(--error-soft);
+        border: 1px solid var(--error-border);
+        color: var(--error-color);
         padding: 0.75rem 1rem;
         border-radius: 0.5rem;
         margin-bottom: 1rem;

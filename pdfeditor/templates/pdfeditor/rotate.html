@@ -10,12 +10,12 @@
         {% if uploaded_pdfs|length > 1 %}
         <div class="tool-pdf-selector-bar">
             <label for="pdf-selector">
-                📂 {% trans "Select PDF:" %}
+                {% trans "Select PDF:" %}
             </label>
             <select id="pdf-selector" data-nav-select="{% url 'rotate' %}">
                 {% for pdf in uploaded_pdfs %}
                 <option value="{{ pdf.id }}" {% if pdf.id == selected_pdf.id %}selected{% endif %}>
-                    📄 {{ pdf.name }} • {{ pdf.size|filesizeformat }}
+                    {{ pdf.name }} • {{ pdf.size|filesizeformat }}
                 </option>
                 {% endfor %}
             </select>
@@ -23,7 +23,7 @@
         {% endif %}
 
         <div class="text-center">
-            <h2 class="tool-page-title">🔄 {% trans "Rotate Pages" %}</h2>
+            <h2 class="tool-page-title">{% trans "Rotate Pages" %}</h2>
             <p class="tool-page-subtitle">{% blocktrans with name=pdf_name %}Rotate pages in: <strong>{{ name }}</strong>{% endblocktrans %}</p>
         </div>
     </div>
@@ -40,7 +40,7 @@
                     <input type="radio" name="rotation_angle" value="{{ value }}" {% if value == 90 %}checked{% endif %}>
                     <div class="option-card-body">
                         <div class="option-card-title">
-                            🔄 {{ label }}
+                            {{ label }}
                         </div>
                         <div class="option-card-desc">
                             {% if value == 90 %}{% trans "Rotate right (portrait → landscape right)" %}
@@ -60,7 +60,7 @@
 
             <div class="tool-form-actions">
                 <a href="{% url 'dashboard' %}" class="btn btn-secondary">← {% trans "Back" %}</a>
-                <button type="submit" class="btn btn-primary">🔄 {% trans "Rotate Pages" %}</button>
+                <button type="submit" class="btn btn-primary">{% trans "Rotate Pages" %}</button>
             </div>
         </form>
     </div>
@@ -70,7 +70,7 @@
 .form-input {
     width: 100%;
     padding: 0.75rem 1rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--input-border);
     border-radius: 0.5rem;
     font-size: 1rem;
     transition: all 0.15s;
@@ -78,8 +78,8 @@
 
 .form-input:focus {
     outline: none;
-    border-color: #6366f1;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 </style>
 {% endblock %}

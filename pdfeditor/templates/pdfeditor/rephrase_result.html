@@ -5,7 +5,7 @@
 
 {% block content %}
 <div class="card">
-    <h2>✅ {% trans "AI Rephrase Complete!" %}</h2>
+    <h2>{% trans "AI Rephrase Complete!" %}</h2>
 
     <div class="result-summary-banner">
         <div class="summary-icon">🤖</div>
@@ -16,14 +16,14 @@
     </div>
 
     <div style="margin-bottom: 1.5rem;">
-        <h3 style="margin: 0 0 1rem 0; color: #374151;">📝 {% trans "Text Transformation" %}</h3>
+        <h3 style="margin: 0 0 1rem 0; color: #374151;">{% trans "Text Transformation" %}</h3>
         <div class="text-compare-grid">
             <div class="text-compare-original">
-                <h4>❌ {% trans "Original Text" %}</h4>
+                <h4>{% trans "Original Text" %}</h4>
                 <div class="text-block">{{ original_text }}</div>
             </div>
             <div class="text-compare-new">
-                <h4>✅ {% trans "Rephrased Text" %}</h4>
+                <h4>{% trans "Rephrased Text" %}</h4>
                 <div class="text-block">{{ new_text }}</div>
             </div>
         </div>
@@ -35,7 +35,7 @@
 
     {% if has_warnings %}
     <div class="result-warning-box">
-        <strong>⚠️ {% trans "Warnings" %}</strong>
+        <strong>{% trans "Warnings" %}</strong>
         <ul>
             {% for warning in warnings %}
             <li>{{ warning }}</li>
@@ -46,14 +46,14 @@
 
     <div style="margin-bottom: 1.5rem;">
         <button data-pdf-modal="/media/{{ pdf_path_relative }}" class="btn btn-preview" style="width: 100%; padding: 1rem;">
-            👁️ {% trans "Preview Modified PDF" %}
+            {% trans "Preview Modified PDF" %}
         </button>
     </div>
 
     <div class="button-group">
         <a href="{% url 'dashboard' %}" class="btn btn-secondary">← {% trans "Back to Dashboard" %}</a>
         <a href="{% url 'rephrase' %}" class="btn btn-violet">
-            🤖 {% trans "Rephrase More" %}
+            {% trans "Rephrase More" %}
         </a>
         <a href="{% url 'download_rephrased' %}" class="btn btn-primary">
             ⬇️ {% trans "Download PDF" %}

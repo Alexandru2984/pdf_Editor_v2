@@ -6,16 +6,16 @@
 {% block content %}
 <div class="preview-container" style="--tool-max-width: 900px;">
     <div class="preview-header result-success-header">
-        <div class="result-success-icon">✅</div>
+        <div class="result-success-icon" aria-hidden="true"><svg class="icon icon--lg"><use href="#ic-check"/></svg></div>
         <h2>{% trans "Pages Rotated Successfully!" %}</h2>
         <p>{% blocktrans with angle=rotation_angle %}Rotated <strong>{{ angle }}°</strong> clockwise{% endblocktrans %}</p>
     </div>
 
     <div class="pdf-viewer-wrapper">
-        <h3 class="result-section-title">📄 {% trans "Rotated File:" %}</h3>
+        <h3 class="result-section-title">{% trans "Rotated File:" %}</h3>
 
         <div class="result-file-row">
-            <div class="result-file-icon">📄</div>
+            <div class="result-file-icon" aria-hidden="true"><svg class="icon icon--md"><use href="#ic-file"/></svg></div>
             <div class="result-file-info">
                 <div class="result-file-name">{{ rotated_filename }}</div>
                 <div class="result-file-meta">{% trans "Size:" %} {{ rotated_size|filesizeformat }}</div>
@@ -27,10 +27,10 @@
                 ← {% trans "Dashboard" %}
             </a>
             <button data-pdf-modal="/media/{{ pdf_path_relative }}" class="btn btn-preview">
-                👁️ {% trans "Preview Rotated PDF" %}
+                {% trans "Preview Rotated PDF" %}
             </button>
             <a href="{% url 'download_rotated' %}" class="btn btn-primary">
-                📥 {% trans "Download Rotated PDF" %}
+                {% trans "Download Rotated PDF" %}
             </a>
         </div>
 

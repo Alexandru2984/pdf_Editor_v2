@@ -6,7 +6,7 @@
 {% block content %}
 <div class="preview-container" style="--tool-max-width: 720px;">
     <div class="preview-header result-success-header">
-        <div class="result-success-icon">🔄</div>
+        <div class="result-success-icon" aria-hidden="true"><svg class="icon icon--lg"><use href="#ic-check"/></svg></div>
         <h2>{% trans "Comparison Ready!" %}</h2>
         {% if second_name %}
         <p>{% blocktrans with name=second_name %}Compared against <strong>{{ name }}</strong>.{% endblocktrans %}</p>
@@ -24,7 +24,7 @@
         {% endif %}
 
         <div class="result-file-row">
-            <div class="result-file-icon">📄</div>
+            <div class="result-file-icon" aria-hidden="true"><svg class="icon icon--md"><use href="#ic-file"/></svg></div>
             <div class="result-file-info">
                 <div class="result-file-name">{{ pdf_filename }}</div>
                 <div class="result-file-meta">{{ size|filesizeformat }}</div>
@@ -36,7 +36,7 @@
                 ← {% trans "Dashboard" %}
             </a>
             <a href="{% url 'download_compare' %}" class="btn btn-primary">
-                📥 {% trans "Download Report" %}
+                {% trans "Download Report" %}
             </a>
         </div>
     </div>
@@ -50,8 +50,8 @@
         margin-bottom: 1rem;
     }
     .compare-stat {
-        background: #f9fafb;
-        border: 1px solid #e5e7eb;
+        background: var(--bg-canvas);
+        border: 1px solid var(--border-color);
         border-radius: 0.5rem;
         padding: 0.625rem 0.75rem;
         display: flex;
@@ -59,18 +59,18 @@
         gap: 0.25rem;
     }
     .compare-stat span {
-        color: #6b7280;
+        color: var(--text-secondary);
         font-size: 0.8rem;
     }
     .compare-stat strong {
         font-size: 1.25rem;
-        color: #1f2937;
+        color: var(--text-primary);
     }
-    .compare-stat--changed { border-color: #fde68a; background: #fffbeb; }
-    .compare-stat--changed strong { color: #92400e; }
-    .compare-stat--added { border-color: #bbf7d0; background: #ecfdf5; }
-    .compare-stat--added strong { color: #065f46; }
-    .compare-stat--removed { border-color: #fecaca; background: #fef2f2; }
-    .compare-stat--removed strong { color: #991b1b; }
+    .compare-stat--changed { border-color: var(--warning-border); background: var(--warning-soft); }
+    .compare-stat--changed strong { color: var(--warning-color); }
+    .compare-stat--added { border-color: var(--success-border); background: var(--success-soft); }
+    .compare-stat--added strong { color: var(--success-color); }
+    .compare-stat--removed { border-color: var(--error-border); background: var(--error-soft); }
+    .compare-stat--removed strong { color: var(--error-color); }
 </style>
 {% endblock %}

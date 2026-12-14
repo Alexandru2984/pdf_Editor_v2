@@ -5,17 +5,17 @@
 
 {% block content %}
 <div class="card">
-    <h2>📝 {% trans "Fill PDF Form" %}</h2>
+    <h2>{% trans "Fill PDF Form" %}</h2>
 
     {% if uploaded_pdfs|length > 1 %}
     <div class="tool-pdf-selector-bar">
         <label for="pdf-selector">
-            📂 {% trans "Select PDF to fill:" %}
+            {% trans "Select PDF to fill:" %}
         </label>
         <select id="pdf-selector" data-nav-select="{% url 'form_fill' %}">
             {% for pdf in uploaded_pdfs %}
             <option value="{{ pdf.id }}" {% if pdf.id == selected_pdf.id %}selected{% endif %}>
-                📄 {{ pdf.name }} • {{ pdf.size|filesizeformat }}
+                {{ pdf.name }} • {{ pdf.size|filesizeformat }}
             </option>
             {% endfor %}
         </select>
@@ -25,7 +25,7 @@
     <p class="pdf-info">
         {% trans "Filling:" %} <strong>{{ pdf_name }}</strong>
         <button type="button" data-pdf-modal="{% url 'pdf_preview' selected_pdf.id %}" class="btn btn-preview">
-            👁️ {% trans "Preview PDF" %}
+            {% trans "Preview PDF" %}
         </button>
     </p>
 
@@ -81,7 +81,7 @@
                 ← {% trans "Back" %}
             </a>
             <button type="submit" class="btn btn-primary">
-                ✅ {% trans "Fill Form" %}
+                {% trans "Fill Form" %}
             </button>
         </div>
     </form>

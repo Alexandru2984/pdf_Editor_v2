@@ -11,12 +11,12 @@
         {% if uploaded_pdfs|length > 1 %}
         <div class="tool-pdf-selector-bar">
             <label for="pdf-selector">
-                📂 {% trans "Select PDF:" %}
+                {% trans "Select PDF:" %}
             </label>
             <select id="pdf-selector" data-nav-select="{% url 'reorder' %}">
                 {% for pdf in uploaded_pdfs %}
                 <option value="{{ pdf.id }}" {% if pdf.id == selected_pdf.id %}selected{% endif %}>
-                    📄 {{ pdf.name }} • {{ pdf.size|filesizeformat }}
+                    {{ pdf.name }} • {{ pdf.size|filesizeformat }}
                 </option>
                 {% endfor %}
             </select>
@@ -24,7 +24,7 @@
         {% endif %}
 
         <div class="text-center">
-            <h2 class="tool-page-title">📑 {% trans "Reorder & Delete Pages" %}</h2>
+            <h2 class="tool-page-title">{% trans "Reorder & Delete Pages" %}</h2>
             <p class="tool-page-subtitle">
                 {% blocktrans with name=pdf_name count=page_count %}<strong>{{ name }}</strong> · {{ count }} pages{% endblocktrans %}
             </p>
@@ -78,7 +78,7 @@
 
             <div class="tool-form-actions">
                 <a href="{% url 'dashboard' %}" class="btn btn-secondary">← {% trans "Back" %}</a>
-                <button type="submit" class="btn btn-primary" id="btn-apply">📑 {% trans "Apply Changes" %}</button>
+                <button type="submit" class="btn btn-primary" id="btn-apply">{% trans "Apply Changes" %}</button>
             </div>
         </form>
     </div>
@@ -156,9 +156,9 @@
 
 <style>
 .reorder-info-box {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    color: #1e40af;
+    background: var(--info-soft);
+    border: 1px solid var(--info-border);
+    color: var(--info-color);
     padding: 0.875rem 1rem;
     border-radius: 0.5rem;
     margin-bottom: 1rem;
@@ -172,14 +172,14 @@
     flex-wrap: wrap;
     gap: 0.75rem;
     padding: 0.75rem 1rem;
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-color);
     border-radius: 0.5rem;
     margin-bottom: 1rem;
 }
 .reorder-counter {
     font-weight: 600;
-    color: #374151;
+    color: var(--text-primary);
 }
 .reorder-toolbar-actions {
     display: flex;
@@ -198,8 +198,8 @@
 }
 .reorder-page {
     position: relative;
-    background: #ffffff;
-    border: 2px solid #e5e7eb;
+    background: var(--bg-primary);
+    border: 2px solid var(--border-color);
     border-radius: 0.5rem;
     overflow: hidden;
     cursor: grab;
@@ -207,24 +207,24 @@
     user-select: none;
 }
 .reorder-page:hover {
-    border-color: #6366f1;
-    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px var(--accent-soft);
 }
 .reorder-page:active {
     cursor: grabbing;
 }
 .reorder-page--ghost {
     opacity: 0.4;
-    background: #f3f4f6;
+    background: var(--bg-secondary);
 }
 .reorder-page--chosen {
-    border-color: #6366f1;
+    border-color: var(--primary-color);
 }
 .reorder-page--drag {
     transform: rotate(2deg);
 }
 .reorder-page-thumb {
-    background: #f3f4f6;
+    background: var(--bg-secondary);
     aspect-ratio: 3 / 4;
     display: flex;
     align-items: center;
@@ -240,20 +240,20 @@
 .reorder-page-label {
     padding: 0.4rem 0.5rem;
     text-align: center;
-    background: #f9fafb;
-    border-top: 1px solid #e5e7eb;
+    background: var(--bg-canvas);
+    border-top: 1px solid var(--border-color);
     font-size: 0.85rem;
 }
 .reorder-page-pos {
     font-weight: 700;
-    color: #6366f1;
+    color: var(--primary-color);
     margin-right: 0.4rem;
 }
 .reorder-page-pos::before {
     content: "#";
 }
 .reorder-page-original {
-    color: #6b7280;
+    color: var(--text-secondary);
     font-size: 0.78rem;
 }
 .reorder-delete-btn {
@@ -278,13 +278,13 @@
     transition: background 0.15s, transform 0.15s;
 }
 .reorder-delete-btn:hover {
-    background: #dc2626;
+    background: var(--error-color);
     transform: scale(1.1);
 }
 .alert-box--error {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #991b1b;
+    background: var(--error-soft);
+    border: 1px solid var(--error-border);
+    color: var(--error-color);
     padding: 0.75rem 1rem;
     border-radius: 0.5rem;
     margin-bottom: 1rem;

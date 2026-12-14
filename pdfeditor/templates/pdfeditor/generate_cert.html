@@ -7,7 +7,7 @@
 <div class="preview-container" style="--tool-max-width: 600px;">
     <div class="preview-header">
         <div class="text-center">
-            <h2 class="tool-page-title">🪪 {% trans "Generate test certificate" %}</h2>
+            <h2 class="tool-page-title">{% trans "Generate test certificate" %}</h2>
             <p class="tool-page-subtitle">
                 {% trans "Self-signed PKCS#12 archive for testing the signing flow. Not suitable for legally binding signatures." %}
             </p>
@@ -33,7 +33,7 @@
 
             <div class="form-field">
                 <label class="form-field-label" for="{{ form.passphrase.id_for_label }}">
-                    🔑 {{ form.passphrase.label }}
+                    {{ form.passphrase.label }}
                 </label>
                 {{ form.passphrase }}
                 <small class="form-field-help">{{ form.passphrase.help_text }}</small>
@@ -42,7 +42,7 @@
 
             <div class="form-field">
                 <label class="form-field-label" for="{{ form.passphrase_confirm.id_for_label }}">
-                    🔐 {{ form.passphrase_confirm.label }}
+                    {{ form.passphrase_confirm.label }}
                 </label>
                 {{ form.passphrase_confirm }}
                 {% if form.passphrase_confirm.errors %}<div class="form-field-error">{{ form.passphrase_confirm.errors }}</div>{% endif %}
@@ -58,7 +58,7 @@
                     ← {% trans "Back to signing" %}
                 </a>
                 <button type="submit" class="btn btn-primary">
-                    🪪 {% trans "Generate and download" %}
+                    {% trans "Generate and download" %}
                 </button>
             </div>
         </form>
@@ -69,24 +69,24 @@
     .form-field { margin-bottom: 1.25rem; }
     .form-field-label {
         display: block; font-weight: 600; margin-bottom: 0.4rem;
-        color: var(--text-primary, #1f2937);
+        color: var(--text-primary);
     }
     .form-field input[type="password"], .form-field input[type="text"] {
-        width: 100%; padding: 0.625rem; border: 1px solid #d1d5db;
+        width: 100%; padding: 0.625rem; border: 1px solid var(--input-border);
         border-radius: 0.5rem; font-size: 1rem; box-sizing: border-box;
     }
     .form-field-help {
-        display: block; margin-top: 0.35rem; color: #6b7280; font-size: 0.875rem;
+        display: block; margin-top: 0.35rem; color: var(--text-secondary); font-size: 0.875rem;
     }
     .form-field-error {
-        color: #b91c1c; font-size: 0.875rem; margin-top: 0.25rem;
+        color: var(--error-color); font-size: 0.875rem; margin-top: 0.25rem;
     }
     .alert-box--error {
-        background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+        background: var(--error-soft); border: 1px solid var(--error-border); color: var(--error-color);
         padding: 0.75rem 1rem; border-radius: 0.5rem; margin-bottom: 1rem;
     }
     .result-info-box {
-        background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+        background: var(--info-soft); border: 1px solid var(--info-border); color: var(--info-color);
         padding: 0.875rem 1rem; border-radius: 0.5rem; margin-bottom: 1.25rem;
         line-height: 1.5;
     }

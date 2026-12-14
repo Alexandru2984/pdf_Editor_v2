@@ -29,7 +29,7 @@
                         <input type="checkbox" class="pdf-checkbox" value="{{ pdf.id }}" aria-label="{% blocktrans with name=pdf.name %}Select {{ name }}{% endblocktrans %}">
                         <div class="drag-handle" aria-hidden="true">⋮⋮</div>
                         <div class="pdf-info">
-                            <div class="pdf-name">📄 {{ pdf.name }}</div>
+                            <div class="pdf-name">{{ pdf.name }}</div>
                             <div class="pdf-size">{{ pdf.size|filesizeformat }}</div>
                         </div>
                         <button type="button" data-pdf-modal="{% url 'pdf_preview' pdf.id %}" class="btn btn-preview">
@@ -118,9 +118,9 @@ updateSelection();
 .form-input {
     width: 100%;
     padding: 0.75rem 1rem;
-    border: 1px solid var(--input-border, #d1d5db);
+    border: 1px solid var(--input-border, var(--input-border));
     background: var(--input-bg, #ffffff);
-    color: var(--text-primary, #1f2937);
+    color: var(--text-primary);
     border-radius: 0.5rem;
     font-size: 1rem;
     transition: all 0.15s;
@@ -128,8 +128,8 @@ updateSelection();
 
 .form-input:focus {
     outline: none;
-    border-color: #6366f1;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 </style>
 {% endblock %}

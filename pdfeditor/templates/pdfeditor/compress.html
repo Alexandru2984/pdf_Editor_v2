@@ -9,24 +9,22 @@
 
         {% if uploaded_pdfs|length > 1 %}
         <div class="tool-pdf-selector-bar">
-            <label for="pdf-selector">
-                📂 {% trans "Select PDF to Compress:" %}
-            </label>
+            <label for="pdf-selector">{% trans "Select PDF to Compress:" %}</label>
             <select id="pdf-selector" data-nav-select="{% url 'compress' %}">
                 {% for pdf in uploaded_pdfs %}
                 <option value="{{ pdf.id }}" {% if pdf.id == selected_pdf.id %}selected{% endif %}>
-                    📄 {{ pdf.name }} • {{ pdf.size|filesizeformat }}
+                    {{ pdf.name }} · {{ pdf.size|filesizeformat }}
                 </option>
                 {% endfor %}
             </select>
             <p class="picker-hint">
-                💡 {% blocktrans with count=uploaded_pdfs|length %}You have {{ count }} PDFs uploaded. Switch anytime!{% endblocktrans %}
+                {% blocktrans with count=uploaded_pdfs|length %}You have {{ count }} PDFs uploaded. Switch anytime!{% endblocktrans %}
             </p>
         </div>
         {% endif %}
 
         <div class="text-center">
-            <h2 class="tool-page-title">📦 {% trans "Compress PDF" %}</h2>
+            <h2 class="tool-page-title">{% trans "Compress PDF" %}</h2>
             <p class="tool-page-subtitle">{% trans "Reduce file size while maintaining quality" %}</p>
             <div class="tool-info-bar">
                 <div>
@@ -37,8 +35,9 @@
                     <div class="tool-info-label">{% trans "Original Size:" %}</div>
                     <div class="tool-info-value">{{ original_size|filesizeformat }}</div>
                 </div>
-                <button data-pdf-modal="/media/{{ pdf_path_relative }}" class="btn btn-preview tool-info-bar-divider">
-                    👁️ {% trans "Preview" %}
+                <button type="button" data-pdf-modal="/media/{{ pdf_path_relative }}" class="btn btn-preview tool-info-bar-divider">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-eye"/></svg>
+                    <span>{% trans "Preview" %}</span>
                 </button>
             </div>
         </div>
@@ -48,7 +47,7 @@
         <form method="post">
             {% csrf_token %}
 
-            <h3 class="tool-section-title">⚙️ {% trans "Select Compression Level:" %}</h3>
+            <h3 class="tool-section-title">{% trans "Select Compression Level:" %}</h3>
 
             <div class="tool-options-list">
                 {% for value, label in form.quality.field.choices %}
@@ -56,9 +55,9 @@
                     <input type="radio" name="quality" value="{{ value }}" {% if value == form.quality.value %}checked{% endif %}>
                     <div class="option-card-body">
                         <div class="option-card-title">
-                            {% if value == 'low' %}🗜️ {{ label|slice:":21" }}
-                            {% elif value == 'medium' %}⚖️ {{ label|slice:":9" }}
-                            {% else %}💎 {{ label|slice:":20" }}{% endif %}
+                            {% if value == 'low' %}{{ label|slice:":21" }}
+                            {% elif value == 'medium' %}{{ label|slice:":9" }}
+                            {% else %}{{ label|slice:":20" }}{% endif %}
                         </div>
                         <div class="option-card-desc">
                             {% if value == 'low' %}{{ label|slice:"24:" }}
@@ -72,10 +71,12 @@
 
             <div class="tool-form-actions">
                 <a href="{% url 'dashboard' %}" class="btn btn-secondary">
-                    ← {% trans "Back" %}
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-left"/></svg>
+                    <span>{% trans "Back" %}</span>
                 </a>
                 <button type="submit" class="btn btn-primary">
-                    📦 {% trans "Compress PDF" %}
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-compress"/></svg>
+                    <span>{% trans "Compress PDF" %}</span>
                 </button>
             </div>
         </form>

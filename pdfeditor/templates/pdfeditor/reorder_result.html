@@ -6,7 +6,7 @@
 {% block content %}
 <div class="preview-container" style="--tool-max-width: 720px;">
     <div class="preview-header result-success-header">
-        <div class="result-success-icon">📑</div>
+        <div class="result-success-icon" aria-hidden="true"><svg class="icon icon--lg"><use href="#ic-check"/></svg></div>
         <h2>{% trans "Pages Reordered!" %}</h2>
         <p>
             {% if original_count and kept_count and kept_count != original_count %}
@@ -19,7 +19,7 @@
 
     <div class="pdf-viewer-wrapper">
         <div class="result-file-row">
-            <div class="result-file-icon">📄</div>
+            <div class="result-file-icon" aria-hidden="true"><svg class="icon icon--md"><use href="#ic-file"/></svg></div>
             <div class="result-file-info">
                 <div class="result-file-name">{{ reordered_filename }}</div>
                 <div class="result-file-meta">{{ reordered_size|filesizeformat }} · {% trans "Ready to download" %}</div>
@@ -31,10 +31,10 @@
                 ← {% trans "Dashboard" %}
             </a>
             <button data-pdf-modal="/media/{{ pdf_path_relative }}" class="btn btn-preview">
-                👁️ {% trans "Preview" %}
+                {% trans "Preview" %}
             </button>
             <a href="{% url 'download_reordered' %}" class="btn btn-primary">
-                📥 {% trans "Download Reordered PDF" %}
+                {% trans "Download Reordered PDF" %}
             </a>
         </div>
 
