@@ -4,9 +4,9 @@
 {% block title %}{% trans "Operation History" %}{% endblock %}
 
 {% block content %}
-<div class="card" style="--card-max-width: 1100px;">
-    <h2>📜 {% trans "Operation History" %}</h2>
-    <p class="tool-section-helper" style="margin-bottom: 2rem;">
+<div class="card" style="--card-max-width: 1120px;">
+    <h2>{% trans "Operation History" %}</h2>
+    <p class="tool-section-helper" style="margin-bottom: 1.5rem;">
         {% blocktrans with hours=PDF_CLEANUP_HOURS|default:"24" %}Every PDF this session has produced. Files are auto-deleted after {{ hours }} hours.{% endblocktrans %}
     </p>
 
@@ -45,20 +45,20 @@
                             <button type="submit" class="btn btn-secondary"
                                     title="{% trans 'Use this PDF in another tool' %}"
                                     aria-label="{% blocktrans with name=item.name %}Use {{ name }} in another tool{% endblocktrans %}">
-                                🔗
+                                <svg class="icon icon--xs" aria-hidden="true"><use href="#ic-link"/></svg>
                             </button>
                         </form>
                         {% endif %}
                         {% if item.local_available %}
-                        <button data-pdf-modal="/media/{{ item.path_relative }}" class="btn btn-preview"
+                        <button type="button" data-pdf-modal="/media/{{ item.path_relative }}" class="btn btn-preview"
                                 aria-label="{% blocktrans with name=item.name %}Preview {{ name }}{% endblocktrans %}">
-                            👁️
+                            <svg class="icon icon--xs" aria-hidden="true"><use href="#ic-eye"/></svg>
                         </button>
                         {% endif %}
                         {% if item.download_available %}
                         <a href="{% url 'history_download' item.id %}" class="btn btn-primary"
                            aria-label="{% blocktrans with name=item.name %}Download {{ name }}{% endblocktrans %}">
-                            📥
+                            <svg class="icon icon--xs" aria-hidden="true"><use href="#ic-download"/></svg>
                         </a>
                         {% else %}
                         <span class="history-unavailable">{% trans "Unavailable" %}</span>
@@ -68,7 +68,7 @@
                             {% csrf_token %}
                             <button type="submit" class="btn btn-secondary"
                                     aria-label="{% blocktrans with name=item.name %}Remove {{ name }} from history{% endblocktrans %}">
-                                🗑️
+                                <svg class="icon icon--xs" aria-hidden="true"><use href="#ic-trash"/></svg>
                             </button>
                         </form>
                     </td>
@@ -79,18 +79,22 @@
     </div>
     {% else %}
     <div class="empty-state">
-        <div class="empty-state-icon">🗂️</div>
+        <div class="empty-state-icon" aria-hidden="true">
+            <svg class="icon icon--lg"><use href="#ic-clock"/></svg>
+        </div>
         <p>{% trans "No operations yet. Upload a PDF and run a tool to see history here." %}</p>
-        <a href="{% url 'dashboard' %}" class="btn btn-primary" style="text-decoration: none; margin-top: 1rem;">
-            ← {% trans "Back to Dashboard" %}
+        <a href="{% url 'dashboard' %}" class="btn btn-primary mt-1">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-left"/></svg>
+            <span>{% trans "Back to Dashboard" %}</span>
         </a>
     </div>
     {% endif %}
 
     {% if history_items %}
-    <div style="margin-top: 2rem; text-align: center;">
-        <a href="{% url 'dashboard' %}" class="btn btn-secondary" style="text-decoration: none;">
-            ← {% trans "Back to Dashboard" %}
+    <div style="margin-top: 1.75rem; text-align: center;">
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-left"/></svg>
+            <span>{% trans "Back to Dashboard" %}</span>
         </a>
     </div>
     {% endif %}

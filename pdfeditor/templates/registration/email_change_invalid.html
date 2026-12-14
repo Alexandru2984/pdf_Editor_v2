@@ -5,7 +5,7 @@
 
 {% block content %}
 <div class="auth-card auth-card--center" style="--auth-card-max-width: 520px;">
-    <div class="auth-icon">⚠️</div>
+    <div class="auth-icon" aria-hidden="true"><svg class="icon icon--lg"><use href="#ic-alert"/></svg></div>
     <h2>{% trans "Link invalid or expired" %}</h2>
     <p class="auth-sub">
         {% trans "This email-change link is no longer valid. It may have expired, already been used, or been replaced by a newer request." %}

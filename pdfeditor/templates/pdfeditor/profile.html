@@ -41,12 +41,30 @@
 
     <h3 class="profile-section-title">{% trans "Manage account" %}</h3>
     <div class="profile-actions">
-        <a href="{% url 'change_email' %}" class="profile-btn primary">✉️ {% trans "Change email" %}</a>
-        <a href="{% url 'password_change' %}" class="profile-btn primary">🔑 {% trans "Change password" %}</a>
-        <a href="{% url 'security_sessions' %}" class="profile-btn primary">🛡️ {% trans "Sessions & security" %}</a>
-        <a href="{% url 'webhooks' %}" class="profile-btn neutral">🔔 {% trans "Webhooks" %}</a>
-        <a href="{% url 'api:docs' %}" class="profile-btn neutral">⚡ {% trans "API Docs" %}</a>
-        <a href="{% url 'history' %}" class="profile-btn neutral">📜 {% trans "View history" %}</a>
+        <a href="{% url 'change_email' %}" class="profile-btn primary">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-mail"/></svg>
+            <span>{% trans "Change email" %}</span>
+        </a>
+        <a href="{% url 'password_change' %}" class="profile-btn primary">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-key"/></svg>
+            <span>{% trans "Change password" %}</span>
+        </a>
+        <a href="{% url 'security_sessions' %}" class="profile-btn primary">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-shield"/></svg>
+            <span>{% trans "Sessions & security" %}</span>
+        </a>
+        <a href="{% url 'webhooks' %}" class="profile-btn neutral">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-bell"/></svg>
+            <span>{% trans "Webhooks" %}</span>
+        </a>
+        <a href="{% url 'api:docs' %}" class="profile-btn neutral">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-code"/></svg>
+            <span>{% trans "API Docs" %}</span>
+        </a>
+        <a href="{% url 'history' %}" class="profile-btn neutral">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-clock"/></svg>
+            <span>{% trans "View history" %}</span>
+        </a>
     </div>
 
     <h3 class="profile-section-title">{% trans "Two-factor authentication" %}</h3>
@@ -64,7 +82,7 @@
                 <input id="mfa-backup-password" type="password" name="password" autocomplete="current-password" required>
                 <label for="mfa-backup-code">{% trans "Authenticator or backup code" %}</label>
                 <input id="mfa-backup-code" type="text" name="code" autocomplete="one-time-code" maxlength="64" required>
-                <button type="submit" class="profile-btn neutral">🔁 {% trans "Regenerate backup codes" %}</button>
+                <button type="submit" class="profile-btn neutral">{% trans "Regenerate backup codes" %}</button>
             </form>
             <form method="post" action="{% url 'mfa_disable' %}" class="mfa-change-form">
                 {% csrf_token %}
@@ -79,7 +97,10 @@
     {% else %}
     <div class="mfa-box mfa-off">
         <p>{% trans "Add a second step at login with an authenticator app (TOTP) — Google Authenticator, Aegis, 1Password, etc." %}</p>
-        <a href="{% url 'mfa_setup' %}" class="profile-btn primary">🔒 {% trans "Enable 2FA" %}</a>
+        <a href="{% url 'mfa_setup' %}" class="profile-btn primary">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-lock"/></svg>
+            <span>{% trans "Enable 2FA" %}</span>
+        </a>
     </div>
     {% endif %}
 
@@ -99,7 +120,10 @@
     <form method="post" action="{% url 'create_api_key' %}" class="api-key-create-form">
         {% csrf_token %}
         <input type="text" name="label" maxlength="80" placeholder="{% trans 'Label (e.g. local dev script)' %}">
-        <button type="submit" class="profile-btn primary">🔑 {% trans "Create API key" %}</button>
+        <button type="submit" class="profile-btn primary">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-key"/></svg>
+            <span>{% trans "Create API key" %}</span>
+        </button>
     </form>
 
     {% if api_keys %}
@@ -130,7 +154,7 @@
                     {% if key.is_active %}
                     <form method="post" action="{% url 'revoke_api_key' key.id %}" style="display:inline;" data-confirm="{% trans 'Revoke this key?' %}">
                         {% csrf_token %}
-                        <button type="submit" class="btn-link-danger">✕</button>
+                        <button type="submit" class="btn-link-danger" aria-label="{% trans 'Revoke' %}">&times;</button>
                     </form>
                     {% endif %}
                 </td>
@@ -143,141 +167,21 @@
     {% endif %}
 
     <p class="api-keys-help" style="margin-top:1rem;">
-        🔔 {% trans "Prefer push over polling?" %}
+        {% trans "Prefer push over polling?" %}
         <a href="{% url 'webhooks' %}">{% trans "Manage webhooks" %}</a>
         — {% trans "get a signed POST when a job finishes." %}
     </p>
 
     <h3 class="profile-section-title danger-section">{% trans "Your data" %}</h3>
     <div class="profile-actions">
-        <a href="{% url 'export_data' %}" class="profile-btn neutral">⬇️ {% trans "Export my data (JSON)" %}</a>
-        <a href="{% url 'delete_account' %}" class="profile-btn danger">🗑️ {% trans "Delete account" %}</a>
+        <a href="{% url 'export_data' %}" class="profile-btn neutral">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-download"/></svg>
+            <span>{% trans "Export my data (JSON)" %}</span>
+        </a>
+        <a href="{% url 'delete_account' %}" class="profile-btn danger">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-trash"/></svg>
+            <span>{% trans "Delete account" %}</span>
+        </a>
     </div>
 </div>
-
-<style>
-    .api-keys-help { color: #6b7280; font-size: 0.9rem; margin-bottom: 0.75rem; }
-    .api-keys-help a { color: #2563eb; }
-    .api-key-fresh { background: #ecfdf5; border: 1px solid #bbf7d0; border-radius: 0.5rem; padding: 0.75rem 1rem; margin-bottom: 1rem; }
-    .api-key-token { display: block; margin-top: 0.5rem; padding: 0.5rem; background: #fff; border: 1px solid #d1fae5; border-radius: 0.375rem; cursor: pointer; word-break: break-all; font-size: 0.85rem; }
-    .api-key-token.copied { background: #d1fae5; }
-    .api-key-create-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-    .api-key-create-form input { flex: 1 1 180px; min-width: 0; min-height: 44px; padding: 0.5rem 0.625rem; border: 1px solid #d1d5db; border-radius: 0.375rem; font-family: inherit; }
-    .api-keys-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin-bottom: 1.5rem; }
-    .api-keys-table th, .api-keys-table td { padding: 0.5rem; border-bottom: 1px solid #e5e7eb; text-align: left; }
-    .api-keys-table th { color: #6b7280; font-weight: 600; }
-    .revoked-row { opacity: 0.55; }
-    .status-active { color: #065f46; font-weight: 600; }
-    .status-revoked { color: #991b1b; }
-    .btn-link-danger { background: transparent; border: none; color: #b91c1c; cursor: pointer; font-size: 1rem; }
-    .muted { color: #6b7280; font-style: italic; }
-    .mfa-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
-    .mfa-box.mfa-on { background: #ecfdf5; border-color: #bbf7d0; }
-    .mfa-box p { margin: 0 0 0.75rem 0; color: #374151; font-size: 0.9375rem; }
-    .mfa-badge { display: inline-block; padding: 0.125rem 0.5rem; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-    .mfa-badge.on { background: #065f46; color: #fff; }
-    .mfa-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-start; }
-    .mfa-change-form { display: flex; flex-direction: column; gap: 0.5rem; flex: 1 1 240px; min-width: 0; }
-    .mfa-change-form label { font-size: 0.875rem; color: #374151; }
-    .mfa-change-form input { width: 100%; min-width: 0; min-height: 44px; padding: 0.5rem 0.625rem; border: 1px solid #d1d5db; border-radius: 0.375rem; font-family: inherit; }
-    .mfa-change-form .profile-btn { flex: none; min-height: 44px; }
-</style>
-
-<style>
-    .profile-card {
-        max-width: 760px;
-        margin: 2rem auto;
-        padding: 2rem;
-        background: #fff;
-        border-radius: 0.75rem;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-        box-sizing: border-box;
-    }
-    .profile-header {
-        display: flex;
-        align-items: center;
-        gap: 1.25rem;
-        margin-bottom: 2rem;
-    }
-    .profile-avatar {
-        width: 64px; height: 64px; flex-shrink: 0;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        display: flex; align-items: center; justify-content: center;
-        color: white; font-size: 1.75rem; font-weight: 700;
-    }
-    .profile-identity h2 { margin: 0; color: #111827; word-break: break-word; }
-    .profile-identity p {
-        margin: 0.25rem 0 0 0; color: #6b7280;
-        word-break: break-all; font-size: 0.9375rem;
-    }
-    .profile-section-title {
-        font-size: 0.8125rem; color: #374151;
-        margin: 0 0 0.75rem 0;
-        text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;
-    }
-    .profile-section-title.danger-section { color: #b91c1c; margin-top: 1.5rem; }
-    .profile-info {
-        background: #f9fafb; border-radius: 0.5rem;
-        padding: 1rem 1.25rem; margin-bottom: 2rem;
-        display: grid; grid-template-columns: 160px 1fr;
-        gap: 0.5rem 1rem; font-size: 0.9375rem;
-    }
-    .info-label { color: #6b7280; }
-    .info-value { color: #1f2937; word-break: break-word; }
-    .stats-grid {
-        display: grid; grid-template-columns: 1fr 1fr;
-        gap: 1rem; margin-bottom: 2rem;
-    }
-    .stat-card {
-        padding: 1.25rem; border-radius: 0.625rem;
-    }
-    .stat-uploaded { background: #eef2ff; border: 1px solid #c7d2fe; }
-    .stat-processed { background: #ecfdf5; border: 1px solid #a7f3d0; }
-    .stat-label {
-        font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;
-    }
-    .stat-uploaded .stat-label { color: #4338ca; }
-    .stat-processed .stat-label { color: #047857; }
-    .stat-value { font-size: 2rem; font-weight: 700; margin-top: 0.25rem; }
-    .stat-uploaded .stat-value { color: #312e81; }
-    .stat-processed .stat-value { color: #064e3b; }
-    .profile-actions {
-        display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem;
-    }
-    .profile-btn {
-        flex: 1 1 200px; padding: 0.75rem 1rem;
-        border-radius: 0.5rem; text-decoration: none;
-        font-weight: 500; text-align: center; box-sizing: border-box;
-        font-size: 0.9375rem;
-    }
-    .profile-btn.primary { background: #6366f1; color: white; }
-    .profile-btn.primary:hover { background: #4f46e5; }
-    .profile-btn.neutral { background: #f3f4f6; color: #1f2937; }
-    .profile-btn.neutral:hover { background: #e5e7eb; }
-    .profile-btn.danger {
-        background: #fff; color: #b91c1c; border: 1px solid #fecaca;
-    }
-    .profile-btn.danger:hover { background: #fef2f2; }
-
-    @media (max-width: 600px) {
-        .profile-card { margin: 1rem; padding: 1.25rem; }
-        .profile-header { gap: 0.875rem; margin-bottom: 1.5rem; }
-        .profile-avatar { width: 52px; height: 52px; font-size: 1.4rem; }
-        .profile-identity h2 { font-size: 1.25rem; }
-        .profile-info {
-            grid-template-columns: 1fr;
-            gap: 0.25rem;
-            padding: 1rem;
-        }
-        .info-label {
-            font-size: 0.75rem; text-transform: uppercase;
-            letter-spacing: 0.04em; font-weight: 600; margin-top: 0.5rem;
-        }
-        .info-label:first-child { margin-top: 0; }
-        .stats-grid { grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 1.5rem; }
-        .stat-value { font-size: 1.5rem; }
-        .profile-btn { flex-basis: 100%; }
-    }
-</style>
 {% endblock %}
