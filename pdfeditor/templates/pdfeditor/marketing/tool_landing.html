@@ -17,21 +17,35 @@
     <section class="marketing-hero" aria-labelledby="tool-heading">
         <p class="marketing-eyebrow">{{ tool.category }}</p>
         <div class="marketing-title-row">
-            <span class="marketing-tool-icon" aria-hidden="true">{{ tool.icon }}</span>
+            <span class="marketing-tool-icon" aria-hidden="true">
+                <svg class="icon icon--lg"><use href="#{{ tool.icon_id }}"/></svg>
+            </span>
             <h1 id="tool-heading">{{ tool.name }}</h1>
         </div>
         <p class="marketing-lead">{{ tool.intro }}</p>
     </section>
 
     <ul class="marketing-trust-strip" aria-label="Service facts">
-        <li><span aria-hidden="true">✓</span> {{ ui.privacy_one }}</li>
-        <li><span aria-hidden="true">✓</span> {{ ui.privacy_two }}</li>
-        <li><span aria-hidden="true">✓</span> {{ ui.privacy_three }}</li>
+        <li>
+            <span aria-hidden="true"><svg class="icon icon--sm"><use href="#ic-check"/></svg></span>
+            {{ ui.privacy_one }}
+        </li>
+        <li>
+            <span aria-hidden="true"><svg class="icon icon--sm"><use href="#ic-check"/></svg></span>
+            {{ ui.privacy_two }}
+        </li>
+        <li>
+            <span aria-hidden="true"><svg class="icon icon--sm"><use href="#ic-check"/></svg></span>
+            {{ ui.privacy_three }}
+        </li>
     </ul>
 
     <section class="marketing-upload-card" aria-labelledby="upload-heading">
         <div>
-            <p class="marketing-card-kicker">{{ tool.icon }} {{ tool.name }}</p>
+            <p class="marketing-card-kicker">
+                <svg class="icon icon--xs" aria-hidden="true"><use href="#{{ tool.icon_id }}"/></svg>
+                <span>{{ tool.name }}</span>
+            </p>
             <h2 id="upload-heading">
                 {% if tool.multiple_upload %}{{ ui.upload_multiple_title }}{% else %}{{ ui.upload_title }}{% endif %}
             </h2>
@@ -52,10 +66,13 @@
                 {% if tool.multiple_upload %}multiple{% endif %}
                 required
             >
-            <button type="submit" class="btn btn-primary">{{ ui.continue_tool }} <span aria-hidden="true">→</span></button>
+            <button type="submit" class="btn btn-primary">
+                <span>{{ ui.continue_tool }}</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+            </button>
         </form>
         <p class="marketing-existing-file">
-            {{ ui.already_uploaded }} <a href="{{ operation_url }}">{{ ui.open_operation }} →</a>
+            {{ ui.already_uploaded }} <a href="{{ operation_url }}">{{ ui.open_operation }} &rarr;</a>
         </p>
     </section>
 
@@ -64,7 +81,10 @@
             <h2 id="benefits-heading">{{ ui.why_title }}</h2>
             <ul class="marketing-check-list">
                 {% for highlight in tool.highlights %}
-                <li><span aria-hidden="true">✓</span><span>{{ highlight }}</span></li>
+                <li>
+                    <span aria-hidden="true"><svg class="icon icon--xs"><use href="#ic-check"/></svg></span>
+                    <span>{{ highlight }}</span>
+                </li>
                 {% endfor %}
             </ul>
         </section>
@@ -73,14 +93,16 @@
             <h2 id="steps-heading">{{ ui.steps_title }}</h2>
             <ol class="marketing-step-list">
                 {% for step in tool.steps %}
-                <li><span aria-hidden="true">{{ forloop.counter }}</span><p>{{ step }}</p></li>
+                <li><span aria-hidden="true">0{{ forloop.counter }}</span><p>{{ step }}</p></li>
                 {% endfor %}
             </ol>
         </section>
     </div>
 
     <aside class="marketing-note" aria-labelledby="note-heading">
-        <span class="marketing-note-icon" aria-hidden="true">💡</span>
+        <span class="marketing-note-icon" aria-hidden="true">
+            <svg class="icon icon--md"><use href="#ic-info"/></svg>
+        </span>
         <div>
             <h2 id="note-heading">{{ ui.note_title }}</h2>
             <p>{{ tool.note }}</p>
@@ -104,7 +126,9 @@
         <div class="marketing-related-grid">
             {% for related in related_tools %}
             <a href="{{ related.url }}" class="marketing-related-card">
-                <span aria-hidden="true">{{ related.icon }}</span>
+                <span aria-hidden="true">
+                    <svg class="icon icon--md"><use href="#{{ related.icon_id }}"/></svg>
+                </span>
                 <strong>{{ related.name }}</strong>
                 <small>{{ related.short_description }}</small>
             </a>

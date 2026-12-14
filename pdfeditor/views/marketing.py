@@ -103,16 +103,47 @@ def _ui(language: str) -> dict[str, str]:
     }
 
 
+_TOOL_ICONS: dict[str, str] = {
+    "merge": "ic-merge",
+    "split": "ic-split",
+    "compress": "ic-compress",
+    "convert": "ic-file-text",
+    "to_images": "ic-image",
+    "images_to_pdf": "ic-images",
+    "protect": "ic-lock",
+    "unprotect": "ic-unlock",
+    "searchable": "ic-scan",
+    "redact": "ic-redact",
+    "watermark": "ic-droplet",
+    "rotate": "ic-rotate",
+    "reorder": "ic-reorder",
+    "sign": "ic-pen",
+    "verify_signature": "ic-shield",
+    "crop": "ic-crop",
+    "flatten": "ic-flatten",
+    "page_numbers": "ic-hash",
+    "metadata": "ic-tag",
+    "pdfa": "ic-archive",
+    "compare": "ic-diff",
+    "outline": "ic-bookmark",
+    "form_fill": "ic-form",
+    "summarize": "ic-summarize",
+    "qr_code": "ic-qr",
+}
+
+
 def _hub_cards(language: str) -> list[dict[str, object]]:
     cards: list[dict[str, object]] = []
     for tool in TOOL_LANDINGS:
         card = tool.localized(language)
         card["url"] = reverse(tool.localized_url_name(language))
+        card["icon_id"] = _TOOL_ICONS.get(tool.operation_url_name, "ic-file")
         card["direct"] = False
         cards.append(card)
     for direct in DIRECT_TOOL_LINKS:
         card = direct.localized(language)
         card["url"] = reverse(direct.localized_url_name(language))
+        card["icon_id"] = _TOOL_ICONS.get(direct.url_name, "ic-file")
         card["direct"] = True
         cards.append(card)
     return cards
@@ -156,6 +187,7 @@ def tool_landing_view(
 
     with translation.override(language):
         tool = definition.localized(language)
+        tool["icon_id"] = _TOOL_ICONS.get(definition.operation_url_name, "ic-file")
         related_definitions = [
             candidate
             for candidate in TOOL_LANDINGS
@@ -171,6 +203,7 @@ def tool_landing_view(
         for candidate in related_definitions[:3]:
             item = candidate.localized(language)
             item["url"] = reverse(candidate.localized_url_name(language))
+            item["icon_id"] = _TOOL_ICONS.get(candidate.operation_url_name, "ic-file")
             related.append(item)
 
         upload_query = urlencode({"next": definition.operation_url_name})
