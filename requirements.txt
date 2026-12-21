@@ -35,7 +35,7 @@ pyHanko[image-support]==0.35.0
 # pyHanko's TLS/certificate stack pulls this transitively. 26.3+ supports the
 # current cryptography release series (older releases cap it below 49).
 pyOpenSSL>=26.3.0,<27
-PyMuPDF>=1.27.0,<2.0
+PyMuPDF>=2.3,<3.0
 # WebAuthn/passkeys: server-side ceremony validation (pdfeditor/views/passkeys.py).
 webauthn>=3.0.0
 # WebAuthn ASN.1 decoders: 0.6.5 fixes the October 2026 CPU-exhaustion advisories.
