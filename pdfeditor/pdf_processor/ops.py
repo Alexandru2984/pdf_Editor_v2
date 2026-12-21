@@ -398,7 +398,8 @@ def verify_pdf_signatures(pdf_path: str, extra_trust_certs: list[bytes] | None =
                     }
                 ]
             for sig in signatures:
-                report = {
+                errors: list[str] = []
+                report: dict[str, object] = {
                     "field_name": sig.field_name,
                     "signer_name": "",
                     "signing_time": None,
@@ -408,7 +409,7 @@ def verify_pdf_signatures(pdf_path: str, extra_trust_certs: list[bytes] | None =
                     "intact": False,
                     "revoked": False,
                     "summary": "",
-                    "errors": [],
+                    "errors": errors,
                 }
                 try:
                     import contextlib
@@ -444,7 +445,7 @@ def verify_pdf_signatures(pdf_path: str, extra_trust_certs: list[bytes] | None =
                         else ("Valid" if (status.intact and status.trusted) else "Invalid")
                     )
                 except Exception as exc:
-                    report["errors"].append(str(exc))
+                    errors.append(str(exc))
                     report["summary"] = "Could not validate"
                 out.append(report)
         return out
