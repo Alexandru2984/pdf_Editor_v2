@@ -11,7 +11,9 @@ x-app-env: &app-env
   # Goes through pgbouncer (transaction pooling). Direct DB at db:5432 is
   # available too — pgbouncer itself talks to db, and Postgres conns are
   # already bumped to 300 for headroom.
-  DATABASE_URL: postgres://${POSTGRES_USER:-pdfeditor}:${POSTGRES_PASSWORD}@pgbouncer:6432/${POSTGRES_DB:-pdfeditor}
+  # APP_DB_USER is a data-only role (docker/postgres/10-app-role.sh); without it
+  # the application falls back to the schema owner.
+  DATABASE_URL: postgres://${APP_DB_USER:-${POSTGRES_USER:-pdfeditor}}:${APP_DB_PASSWORD:-${POSTGRES_PASSWORD}}@pgbouncer:6432/${POSTGRES_DB:-pdfeditor}
   SENTRY_DSN: ${SENTRY_DSN:-}
   # Redis is AUTH-protected (requirepass) so a SSRF in a PDF/image library
   # can't inject Celery tasks into the broker → worker RCE. Password is
@@ -116,8 +118,11 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-pdfeditor}
       POSTGRES_USER: ${POSTGRES_USER:-pdfeditor}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      APP_DB_USER: ${APP_DB_USER:-}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-}
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/10-app-role.sh:/docker-entrypoint-initdb.d/10-app-role.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pdfeditor} -d ${POSTGRES_DB:-pdfeditor}"]
       interval: 5s
@@ -143,8 +148,8 @@ services:
     environment:
       DB_HOST: db
       DB_PORT: 5432
-      DB_USER: ${POSTGRES_USER:-pdfeditor}
-      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_USER: ${APP_DB_USER:-${POSTGRES_USER:-pdfeditor}}
+      DB_PASSWORD: ${APP_DB_PASSWORD:-${POSTGRES_PASSWORD}}
       DB_NAME: ${POSTGRES_DB:-pdfeditor}
       LISTEN_PORT: 6432
       POOL_MODE: transaction
@@ -225,6 +230,8 @@ services:
              python manage.py collectstatic --noinput"
     environment:
       <<: *app-env
+      # Schema changes need the owner, straight to the database.
+      DATABASE_URL: postgres://${POSTGRES_USER:-pdfeditor}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-pdfeditor}
       FASTEMBED_CACHE_DIR: /app/data/fastembed
     volumes:
       - ./media:/app/media
