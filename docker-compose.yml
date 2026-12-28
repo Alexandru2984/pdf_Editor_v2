@@ -11,7 +11,9 @@ x-app-env: &app-env
   # Goes through pgbouncer (transaction pooling). Direct DB at db:5432 is
   # available too — pgbouncer itself talks to db, and Postgres conns are
   # already bumped to 300 for headroom.
-  DATABASE_URL: postgres://${POSTGRES_USER:-pdfeditor}:${POSTGRES_PASSWORD}@pgbouncer:6432/${POSTGRES_DB:-pdfeditor}
+  # APP_DB_USER is a data-only role (docker/postgres/10-app-role.sh); without it
+  # the application falls back to the schema owner.
+  DATABASE_URL: postgres://${APP_DB_USER:-${POSTGRES_USER:-pdfeditor}}:${APP_DB_PASSWORD:-${POSTGRES_PASSWORD}}@pgbouncer:6432/${POSTGRES_DB:-pdfeditor}
   SENTRY_DSN: ${SENTRY_DSN:-}
   # Redis is AUTH-protected (requirepass) so a SSRF in a PDF/image library
   # can't inject Celery tasks into the broker → worker RCE. Password is
@@ -68,6 +70,8 @@ x-hardening: &hardening
     - no-new-privileges:true
   cap_drop:
     - ALL
+  # Fork-bomb ceiling. Services that need more override it.
+  pids_limit: 256
 
 # Cap every container's json-file log so runaway output can't fill the host
 # disk (promtail already ships logs to Loki, so the on-disk copy is only a
@@ -86,6 +90,7 @@ services:
     # shared_buffers=512MB + per-connection work_mem across up to 300 conns.
     mem_limit: 2g
     cpus: 4
+    pids_limit: 512
     # Postgres' entrypoint chowns PGDATA and drops from root to the postgres
     # user, so it needs these back: file-ownership + setuid/setgid only.
     cap_add:
@@ -113,8 +118,11 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-pdfeditor}
       POSTGRES_USER: ${POSTGRES_USER:-pdfeditor}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      APP_DB_USER: ${APP_DB_USER:-}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-}
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/10-app-role.sh:/docker-entrypoint-initdb.d/10-app-role.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pdfeditor} -d ${POSTGRES_DB:-pdfeditor}"]
       interval: 5s
@@ -124,6 +132,7 @@ services:
 
   pgbouncer:
     <<: [*hardening, *logging]
+    mem_limit: 128m
     # edoburu/pgbouncer's entrypoint su's from root to the postgres user.
     cap_add:
       - SETGID
@@ -139,8 +148,8 @@ services:
     environment:
       DB_HOST: db
       DB_PORT: 5432
-      DB_USER: ${POSTGRES_USER:-pdfeditor}
-      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_USER: ${APP_DB_USER:-${POSTGRES_USER:-pdfeditor}}
+      DB_PASSWORD: ${APP_DB_PASSWORD:-${POSTGRES_PASSWORD}}
       DB_NAME: ${POSTGRES_DB:-pdfeditor}
       LISTEN_PORT: 6432
       POOL_MODE: transaction
@@ -169,17 +178,24 @@ services:
       - FOWNER
       - SETGID
       - SETUID
-    image: redis:7-alpine
-    # --requirepass forces AUTH on every connection. Even though the port
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    read_only: true
+    # requirepass forces AUTH on every connection. Even though the port
     # isn't published to the host, this blocks the SSRF→task-injection→RCE
     # path: a forged request to redis:6379 from inside the network can't
     # issue commands without the password.
     # volatile-lru evicts only keys with an explicit TTL (cache/sessions in DB 2
     # and Celery results in DB 1), protecting TTL-less Celery broker queues in DB 0.
-    command: >
-      redis-server --appendonly yes --maxmemory 256mb
-      --maxmemory-policy volatile-lru
-      --requirepass "${REDIS_PASSWORD:?REDIS_PASSWORD must be set in .env}"
+    # The password reaches Redis as configuration on stdin: a command-line
+    # argument would be readable by every local user through `ps`.
+    command:
+      - sh
+      - -c
+      - |
+        exec docker-entrypoint.sh redis-server - --appendonly yes \
+          --maxmemory 256mb --maxmemory-policy volatile-lru <<EOF
+        requirepass "$$REDIS_PASSWORD"
+        EOF
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD must be set in .env}
     volumes:
@@ -214,6 +230,8 @@ services:
              python manage.py collectstatic --noinput"
     environment:
       <<: *app-env
+      # Schema changes need the owner, straight to the database.
+      DATABASE_URL: postgres://${POSTGRES_USER:-pdfeditor}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-pdfeditor}
       FASTEMBED_CACHE_DIR: /app/data/fastembed
     volumes:
       - ./media:/app/media
@@ -232,6 +250,7 @@ services:
     # this replica, not the neighbours. nginx LB routes around it.
     mem_limit: 1g
     cpus: 3
+    pids_limit: 1024
     # FQDN, not the random container id: Django derives Message-ID and the
     # SMTP EHLO name from the container hostname, and Gmail scores a bare
     # hex hostname as a spam signal (rspamd: MID_RHS_NOT_FQDN).
@@ -286,7 +305,13 @@ services:
       - SETGID
       - SETUID
       - CHOWN
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+    mem_limit: 256m
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /run
+      - /tmp
     depends_on:
       - web
     ports:
@@ -311,6 +336,7 @@ services:
     # heavy work (OCR, pdf2docx, ghostscript PDF/A, fastembed). A pathological
     # PDF gets its task OOM-killed at 4 GB instead of eating all host RAM.
     mem_limit: 4g
+    pids_limit: 1024
     # Half the box's 12 cores. A parallel OCR/ghostscript batch can burst
     # hard; this keeps it from pegging all 12 and starving the neighbours.
     cpus: 6
@@ -371,7 +397,7 @@ services:
       - FOWNER
       - SETGID
       - SETUID
-    image: clamav/clamav:1.4
+    image: clamav/clamav:1.4@sha256:e52e6f2993b54546561fc1f574e5ceba98c05f1b09fc74471f54297cabb3f89b
     # Port 3310 stays on the compose network — never published to the host.
     expose:
       - "3310"
@@ -392,7 +418,8 @@ services:
   prometheus:
     <<: [*hardening, *logging]
     mem_limit: 1g
-    image: prom/prometheus:v2.55.1
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    read_only: true
     depends_on:
       - web
     ports:
@@ -408,13 +435,15 @@ services:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
       - --storage.tsdb.retention.time=15d
-      - --web.enable-lifecycle
     restart: unless-stopped
 
   grafana:
     <<: [*hardening, *logging]
     mem_limit: 512m
-    image: grafana/grafana:11.3.1
+    image: grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+    read_only: true
+    tmpfs:
+      - /tmp
     depends_on:
       - prometheus
     ports:
@@ -428,6 +457,8 @@ services:
       GF_AUTH_ANONYMOUS_ENABLED: "false"
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      # Dashboards only use built-in panels; do not download plugins at startup.
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
       # Reuse the app's SMTP credentials so alert emails go through the
       # same relay as password-reset/confirmation mail. Grafana's host
       # field expects host:port — wire SMTP_PORT into it.
@@ -457,7 +488,10 @@ services:
   loki:
     <<: [*hardening, *logging]
     mem_limit: 1g
-    image: grafana/loki:3.3.0
+    image: grafana/loki:3.6.24@sha256:d17f748c4d41d613de015ffff0c1625f135dd1a0c21a2df88541c7448c4b043c
+    read_only: true
+    tmpfs:
+      - /tmp
     ports:
       - "127.0.0.1:3100:3100"
     volumes:
@@ -468,21 +502,15 @@ services:
 
   promtail:
     <<: [*hardening, *logging]
-    # Runs as root to read the docker socket (660 root:docker) and the
-    # root-owned container log files — DAC_OVERRIDE lets it bypass those
-    # permission bits without any other privilege.
-    cap_add:
-      - DAC_OVERRIDE
-    image: grafana/promtail:3.3.0
+    # Docker logs and discovery use the restricted telemetry socket.
+    image: grafana/promtail:3.6.11@sha256:a761cb834cfaeee29745440d4884d6748f0a08d8f68928db1d707018c1dcfbe9
+    mem_limit: 256m
+    read_only: true
     depends_on:
       - loki
     volumes:
       - ./docker/promtail-config.yml:/etc/promtail/config.yml:ro
-      # Read-only access to the docker socket + container log directory.
-      # Promtail uses the socket only for service discovery (listing
-      # containers + their labels); it reads log files directly.
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /run/docker-telemetry:/run/docker-telemetry:ro
       - promtail_data:/promtail
     command: -config.file=/etc/promtail/config.yml
     restart: unless-stopped
@@ -497,7 +525,9 @@ services:
   # host; Prometheus scrapes it internally as node-exporter:9100.
   node-exporter:
     <<: [*hardening, *logging]
-    image: prom/node-exporter:v1.8.2
+    image: prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe
+    mem_limit: 128m
+    read_only: true
     command:
       - --path.rootfs=/host
     expose:
